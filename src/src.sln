@@ -1,5 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36221.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlazySkinBackend", "GlazySkinBackend\GlazySkinBackend.csproj", "{95E02F88-D3BD-4897-A3FF-816E871251C6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlazySkinBackend.Domain", "GlazySkinBackend.Domain\GlazySkinBackend.Domain.csproj", "{1784B32C-72A6-4589-B3C3-ACCDF8ED87B6}"
@@ -11,6 +14,11 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlazySkinBackend.Domain.DependencyInjection", "GlazySkinBackend.Domain.DependencyInjection\GlazySkinBackend.Domain.DependencyInjection.csproj", "{FA9D7C79-0EE0-4FF1-865A-A49605163D1B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlazySkinBackend.Storage.DependencyInjection", "GlazySkinBackend.Storage.DependencyInjection\GlazySkinBackend.Storage.DependencyInjection.csproj", "{FF7DA9F2-C93C-401A-A685-4A892F16A469}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Build.props = Directory.Build.props
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -42,5 +50,8 @@ Global
 		{FF7DA9F2-C93C-401A-A685-4A892F16A469}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FF7DA9F2-C93C-401A-A685-4A892F16A469}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FF7DA9F2-C93C-401A-A685-4A892F16A469}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 EndGlobal

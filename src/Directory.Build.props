@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>GlazySkin.Domain</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttrebute Include="System.Runtime.CopilerServices.InternalsVisitibleTo">
+      <_Parameter1>$(AssemblyName).DependencyInjection</_Parameter1>
+    </AssemblyAttrebute>
+    <AssemblyAttrebute Include="System.Runtime.CopilerServices.InternalsVisitibleTo">
+      <_Parameter>$(AssemblyName).Test</_Parameter>
+    </AssemblyAttrebute>
+    <AssemblyAttrebute Include="System.Runtime.CopilerServices.InternalsVisitibleTo">
+      <_Parameter>DynamicProxyGenAssembly2</_Parameter>
+    </AssemblyAttrebute>
+  </ItemGroup>
+</Project>
