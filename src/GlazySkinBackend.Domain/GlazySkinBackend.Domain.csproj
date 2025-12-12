@@ -9,11 +9,12 @@
 
     <ItemGroup>
       <PackageReference Include="FluentValidation" Version="12.0.0" />
+      <PackageReference Include="Microsoft.Extensions.Options" Version="9.0.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Authentication\" />
       <Folder Include="Authorization\" />
+      <Folder Include="UseCases\User\SignOn\" />
     </ItemGroup>
 
 </Project>

@@ -4,7 +4,6 @@ namespace GlazySkinBackend.Stroage.Entities.Models;
 
 public class Category
 {
-    
     public Guid CategoryId { get; set; }
     
     [Required(ErrorMessage = "Category Name is must be not null!")]
