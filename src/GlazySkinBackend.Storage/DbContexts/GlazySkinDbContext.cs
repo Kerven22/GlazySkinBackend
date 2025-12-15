@@ -7,14 +7,17 @@ namespace GlazySkinBackend.Stroage.DbContexts;
 public class GlazySkinDbContext:DbContext
 {
     public GlazySkinDbContext(DbContextOptions<GlazySkinDbContext> options):base(options){ }
-    
     public DbSet<Category> Categories { get; set; }
     public DbSet<Product> Products { get; set; }
+    public DbSet<Cart> Carts { get; set; }
+    public DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new CategoryConfiguration());
-        modelBuilder.ApplyConfiguration((new ProductConfiguration())); 
+        modelBuilder.ApplyConfiguration(new ProductConfiguration()); 
+        modelBuilder.ApplyConfiguration(new UserConfiguration()); 
+        modelBuilder.ApplyConfiguration(new CartConfiguration()); 
         base.OnModelCreating(modelBuilder);
     }
 }

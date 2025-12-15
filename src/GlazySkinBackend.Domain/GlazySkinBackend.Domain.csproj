@@ -14,7 +14,7 @@
 
     <ItemGroup>
       <Folder Include="Authorization\" />
-      <Folder Include="UseCases\User\SignOn\" />
+      <Folder Include="UseCases\Cart\" />
     </ItemGroup>
 
 </Project>

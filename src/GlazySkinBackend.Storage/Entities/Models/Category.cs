@@ -8,6 +8,5 @@ public class Category
     
     [Required(ErrorMessage = "Category Name is must be not null!")]
     public string? Name { get; set; }
-    
     public ICollection<Product> Products { get; set; }
 }
