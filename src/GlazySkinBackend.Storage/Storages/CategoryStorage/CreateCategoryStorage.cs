@@ -1,20 +1,27 @@
-using GlazySkin.Domain.UseCases.CategoryUseCase.CreateCategoryUseCase;
-using GlazySkin.Domain.UseCases.CategoryUseCase.Models;
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using GlazySkinBackend.Domain.Models;
+using GlazySkin.Domain.UseCases.Category.CreateCategory;
 using GlazySkinBackend.Stroage.DbContexts;
 using GlazySkinBackend.Stroage.Entities.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace GlazySkinBackend.Stroage.Storage.CategoryStorage;
+namespace GlazySkinBackend.Storage.Storages.CategoryStorage;
 
-public class CreateCategoryStorage:ICreateCategoryStorage
+internal class CreateCategoryStorage:ICreateCategoryStorage
 {
     private readonly GlazySkinDbContext _dbContext;
-    private readonly IGuidFactory _guidFactory; 
+    private readonly IGuidFactory _guidFactory;
+    private readonly IMapper _mapper; 
 
-    public CreateCategoryStorage(GlazySkinDbContext dbContext, IGuidFactory guidFactory)
+    public CreateCategoryStorage(
+        GlazySkinDbContext dbContext, 
+        IMapper mapper,
+        IGuidFactory guidFactory)
     {
         _dbContext = dbContext;
-        _guidFactory = guidFactory; 
+        _guidFactory = guidFactory;
+        _mapper = mapper; 
     }
     public async Task<CategoryDto> CreateCategory(string name, CancellationToken cancellationToken)
     {
@@ -23,13 +30,12 @@ public class CreateCategoryStorage:ICreateCategoryStorage
         {
             CategoryId = id, 
             Name = name
-
         };
-        await _dbContext.Categories.AddAsync(category);
+        await _dbContext.Categories.AddAsync(category, cancellationToken);
         await _dbContext.SaveChangesAsync(cancellationToken);
 
          return await _dbContext.Categories
-            .Select(c=>new CategoryDto(){Id=c.CategoryId, Name = c.Name})
+             .ProjectTo<CategoryDto>(_mapper.ConfigurationProvider)
             .FirstAsync(cancellationToken);
     }
 }

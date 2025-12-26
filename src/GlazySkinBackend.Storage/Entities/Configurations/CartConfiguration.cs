@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GlazySkinBackend.Stroage.Entities.Configurations;
 
-public class CartConfiguration:IEntityTypeConfiguration<Cart>
+internal class CartConfiguration:IEntityTypeConfiguration<Cart>
 {
     public void Configure(EntityTypeBuilder<Cart> builder)
     {

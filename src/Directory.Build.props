@@ -3,18 +3,17 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <RootNamespace>GlazySkin.Domain</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
-    <AssemblyAttrebute Include="System.Runtime.CopilerServices.InternalsVisitibleTo">
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
       <_Parameter1>$(AssemblyName).DependencyInjection</_Parameter1>
-    </AssemblyAttrebute>
-    <AssemblyAttrebute Include="System.Runtime.CopilerServices.InternalsVisitibleTo">
-      <_Parameter>$(AssemblyName).Test</_Parameter>
-    </AssemblyAttrebute>
-    <AssemblyAttrebute Include="System.Runtime.CopilerServices.InternalsVisitibleTo">
-      <_Parameter>DynamicProxyGenAssembly2</_Parameter>
-    </AssemblyAttrebute>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>$(AssemblyName).Test</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>DynamicProxyGenAssembly2</_Parameter1>
+    </AssemblyAttribute>
   </ItemGroup>
 </Project>

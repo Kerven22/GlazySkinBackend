@@ -1,9 +1,9 @@
-using GlazySkin.Domain.Models;
+
 using GlazySkin.Domain.UseCases.User.SignOn;
 using GlazySkinBackend.Stroage.DbContexts;
 using GlazySkinBackend.Stroage.Entities.Models;
 
-namespace GlazySkinBackend.Stroage.Storage.UserStorage;
+namespace GlazySkinBackend.Storage.Storages.UserStorage;
 
 internal class SignOnStorage(
     IGuidFactory _generatorGuid,

@@ -1,0 +1,36 @@
+using FluentValidation;
+using GlazySkin.Domain.UseCases.Category.GetCategory;
+using GlazySkinBackend.Domain.Models;
+
+namespace GlazySkin.Domain.UseCases.Product.GetProducts;
+
+internal class GetProductsUseCase:IGetProductsUseCase
+{
+    private readonly IValidator<GetProductsQuery> _validator;
+    private readonly IGetCategoryStorage _getCategoryStorage;
+    private readonly IGetProductsStorage _storage;
+
+    public GetProductsUseCase(
+        IValidator<GetProductsQuery> validator,
+        IGetCategoryStorage getCategoryStorage,
+        IGetProductsStorage storage)
+    {
+        _validator = validator;
+        _getCategoryStorage = getCategoryStorage;
+        _storage = storage; 
+    }
+    
+    
+    public async Task<IEnumerable<ProductDto>> Execute(GetProductsQuery query, CancellationToken cancellationToken)
+    {
+        await _validator.ValidateAndThrowAsync(query, cancellationToken); 
+        
+        //TODO IntentionManager
+
+        var categoryExists = await _getCategoryStorage.CategoryExists(query.categoryId, cancellationToken);
+        if (!categoryExists)
+            throw new Exception("Category isn't exists");
+
+        return await _storage.GetProducts(query.categoryId, cancellationToken); 
+    }
+}

@@ -13,8 +13,11 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Authorization\" />
-      <Folder Include="UseCases\Cart\" />
+      <Folder Include="UseCases\Cart\UpdatePartiallyCart\" />
+      <Folder Include="UseCases\Category\UpdateCategoryPartially\" />
+      <Folder Include="UseCases\Order\UpdatePartiallyOrder\" />
+      <Folder Include="UseCases\Product\UpdatePartiallyProduct\" />
+      <Folder Include="UseCases\User\UpdateUserPartially\" />
     </ItemGroup>
 
 </Project>

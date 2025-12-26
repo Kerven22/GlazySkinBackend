@@ -1,10 +1,10 @@
-using GlazySkin.Domain.UseCases.ProductUseCases.CreateProducrUseCase;
-using GlazySkin.Domain.UseCases.ProductUseCases.Models;
+using GlazySkin.Domain.UseCases.Product.CreateProduct;
+using GlazySkinBackend.Domain.Models;
 using GlazySkinBackend.Stroage.DbContexts;
 using GlazySkinBackend.Stroage.Entities.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace GlazySkinBackend.Stroage.Storage.ProductStorage;
+namespace GlazySkinBackend.Stroage.Storages.ProductStorage;
 
 public class CreateProductStorage:ICreateProductStorage
 {
@@ -30,7 +30,7 @@ public class CreateProductStorage:ICreateProductStorage
 
         var produtcDto = await _glazySkinDbContext.Products
             .Where(p => p.Category.Equals(categoryId) && p.ProductId.Equals(productId))
-            .Select(p=>new ProductDto(){Categoryid = p.CategoryId, Id = p.ProductId, Name = p.Name, Price = p.Price})
+            .Select(p=>new ProductDto(){CategoryId = p.CategoryId, Id = p.ProductId, Name = p.Name, Price = p.Price})
             .FirstOrDefaultAsync(cancellationToken);
         return produtcDto; 
     }

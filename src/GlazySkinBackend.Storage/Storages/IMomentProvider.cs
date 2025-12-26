@@ -1,4 +1,4 @@
-namespace GlazySkinBackend.Stroage;
+namespace GlazySkinBackend.Storage.Storages;
 
 internal interface IMomentProvider
 {

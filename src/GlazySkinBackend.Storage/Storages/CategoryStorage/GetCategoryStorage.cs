@@ -1,23 +1,36 @@
-using GlazySkin.Domain.UseCases.CategoryUseCase.GetCategoryUseCase;
-using GlazySkin.Domain.UseCases.CategoryUseCase.Models;
+using GlazySkin.Domain.UseCases.Category.GetCategory;
+using GlazySkinBackend.Domain.Models;
 using GlazySkinBackend.Stroage.DbContexts;
+using GlazySkinBackend.Stroage.Entities.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace GlazySkinBackend.Stroage.Storage.CategoryStorage;
+namespace GlazySkinBackend.Stroage.Storages.CategoryStorage;
 
-public class GetCategoryStorage:IGetCategoryStorage
+internal class GetCategoryStorage:IGetCategoryStorage, IGetCategoryForDelete
 {
     private readonly GlazySkinDbContext _dbContext;
 
     public GetCategoryStorage(GlazySkinDbContext dbContext)
     {
-        _dbContext = dbContext; 
+        _dbContext = dbContext;
     }
-    public async Task<IEnumerable<CategoryDto>> GetAllCategories(CancellationToken cancellationToken)
+    public Task<CategoryDto> GetGategory(Guid Id, CancellationToken cancellationToken)
     {
-        var categories = await _dbContext.Categories
-            .Select(c => new CategoryDto() { Id = c.CategoryId, Name = c.Name })
-            .ToArrayAsync(cancellationToken);
-        return categories; 
+        var categoryDto = _dbContext.Categories
+            .Where(c=>Id.Equals(c.CategoryId))
+            .Select((c => new CategoryDto() { Id = c.CategoryId, Name = c.Name }))
+            .FirstOrDefaultAsync(cancellationToken);
+        return categoryDto; 
+    }
+    
+
+    public async Task<bool> CategoryExists(Guid categoryId, CancellationToken cancellationToken)
+    {
+        return await _dbContext.Categories.AnyAsync(c => categoryId.Equals(c.CategoryId), cancellationToken); 
+    }
+
+    public async Task<Category> GetCategoryForDelete(Guid Id, CancellationToken cancellationToken)
+    {
+        return await _dbContext.Categories.FirstAsync(c => c.CategoryId == Id, cancellationToken);
     }
 }

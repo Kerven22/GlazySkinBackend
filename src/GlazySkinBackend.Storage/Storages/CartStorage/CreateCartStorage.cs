@@ -1,11 +1,11 @@
 using GlazySkin.Domain.UseCases.Cart;
 using GlazySkinBackend.Stroage.DbContexts;
 using GlazySkinBackend.Stroage.Entities.Models;
-using GlazySkinBackend.Stroage.Storage;
+using GlazySkinBackend.Stroage.Storages;
 
-namespace GlazySkinBackend.Stroage.Storages.CartStorage;
+namespace GlazySkinBackend.Storage.Storages.CartStorage;
 
-public class CreateCartStorage(
+internal class CreateCartStorage(
     IGuidFactory _guidFactory,
     GlazySkinDbContext _dbContext):ICreateCartStorage
 {

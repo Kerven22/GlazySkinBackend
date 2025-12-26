@@ -12,7 +12,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\GlazySkinBackend.Domain\GlazySkinBackend.Domain.csproj" />
+      <ProjectReference Include="..\GlazySkinBackend.Domain\GlazySkinBackend.Domain.csproj"/>
     </ItemGroup>
 
 </Project>

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GlazySkinBackend.Stroage.Entities.Configurations;
 
-public class UserConfiguration:IEntityTypeConfiguration<User>
+internal class UserConfiguration:IEntityTypeConfiguration<User>
 {
     public void Configure(EntityTypeBuilder<User> builder)
     {

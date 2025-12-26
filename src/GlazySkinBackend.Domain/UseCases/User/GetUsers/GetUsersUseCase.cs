@@ -1,0 +1,24 @@
+using FluentValidation;
+using GlazySkinBackend.Domain.Models;
+
+namespace GlazySkin.Domain.UseCases.User.GetUsers;
+
+internal class GetUsersUseCase:IGetUsersUseCase
+{
+    private readonly IValidator<GetUsersQuery> _validator;
+    private readonly IGetUsersStorage _storage;
+
+    public GetUsersUseCase(IValidator<GetUsersQuery> validator,
+        IGetUsersStorage storage)
+    {
+        _validator = validator;
+        _storage = storage; 
+    }
+    
+    public async Task<IEnumerable<UserDto>> Execute(GetUsersQuery query, CancellationToken cancellationToken)
+    {
+        await _validator.ValidateAndThrowAsync(query, cancellationToken);
+        //TODO authorization IntentionManager
+        return await _storage.GetUsers(query.Skip, query.Take, cancellationToken); 
+    }
+}

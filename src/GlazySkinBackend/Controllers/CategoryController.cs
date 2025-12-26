@@ -1,17 +1,23 @@
-﻿using GlazySkin.Domain.UseCases.CategoryUseCase.CreateCategoryUseCase;
-using GlazySkin.Domain.UseCases.CategoryUseCase.GetCategoryUseCase;
-using GlazySkin.Domain.UseCases.CategoryUseCase.GetSingleCategoryUseCase;
-using GlazySkin.Domain.UseCases.CategoryUseCase.Models;
+﻿using AutoMapper;
+using GlazySkin.Domain.UseCases.Category.CreateCategory;
+using GlazySkin.Domain.UseCases.Category.DeleteCategory;
+using GlazySkin.Domain.UseCases.Category.GetCategories;
+using GlazySkin.Domain.UseCases.Category.GetCategory;
+using GlazySkin.Domain.UseCases.Category.UpdateCategory;
+using GlazySkinBackend.Models.Requests.ForPost;
+using GlazySkinBackend.Models.Requests.ForUpdate;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GlazySkinBackend.Controllers
 {
     [ApiController]
     [Route("categories")]
-    public class CategoryController:ControllerBase
+    public class CategoryController(IMapper _mapper):ControllerBase
     {
-        [HttpGet("all")]
-        public async Task<IActionResult> GetCategories([FromServices] IGetCategoryUseCase getCategoryUseCase, CancellationToken cancellationToken)
+        [HttpGet]
+        public async Task<IActionResult> GetCategories(
+            [FromServices] IGetCategoriesUseCase getCategoryUseCase, 
+            CancellationToken cancellationToken)
         {
             var categories = await getCategoryUseCase.Execute(cancellationToken); 
             return Ok(categories); 
@@ -19,21 +25,55 @@ namespace GlazySkinBackend.Controllers
 
         [HttpGet("{Id:guid}", Name = nameof(GetSingleCategory))]
         public async Task<IActionResult> GetSingleCategory(
-            [FromServices] IGetSingleCategoryUseCase getSingleCategoryUseCase,
+            [FromServices] IGetCategoryUseCase getCategoryUseCase,
             Guid Id, CancellationToken cancellationToken)
         {
-            var category = await getSingleCategoryUseCase.Execute(Id, cancellationToken);
+            var command = new GetCategoryCommand(Id); 
+            var category = await getCategoryUseCase.Execute(command, cancellationToken);
             return Ok(category); 
         }
 
         [HttpPost]
         public async Task<IActionResult> CreateCategory(
             [FromServices] ICreateCategoryUseCase categoryUseCase,
-            CategoryCommand categoryCommand,
+            [FromBody]CreateCategoryRequest request,
             CancellationToken cancellationToken)
         {
-            await categoryUseCase.Execute(categoryCommand, cancellationToken);
-            return CreatedAtRoute(nameof(GetSingleCategory), new { categoryCommand.Name }); 
+            var command = new CreateCategoryCommand(request.Title); 
+            await categoryUseCase.Execute(command, cancellationToken);
+            return CreatedAtRoute(nameof(GetSingleCategory), new { command.Name }); 
         }
+
+        
+        [HttpPut("{categoryId:guid}")]
+        public async Task<IActionResult> UpdateCategory(
+            Guid categoryId,
+            [FromBody] UpdateCategoryRequest updateCategoryRequest,
+            [FromServices] IUpdateCategoryUseCase updateCategoryUseCase,
+            CancellationToken cancellationToken)
+        {
+            var command = new CategoryUpdateCommand(categoryId,updateCategoryRequest.Title);
+            var categoryDto = await updateCategoryUseCase.Execute(command, cancellationToken);
+            var result = _mapper.Map<UpdateCategoryResponse>(categoryDto); 
+            return Ok(result); 
+        }
+
+        [HttpDelete("{categoryId:guid}")]
+        public async Task<IActionResult> DeleteCategory(
+            Guid categoryId,
+            [FromServices] IDeleteCategoryUseCase deleteCategory,
+            CancellationToken cancellationToken)
+        {
+            var command = new DeleteCategoryCommand(categoryId);
+            await deleteCategory.Execute(command, cancellationToken); 
+            return NoContent(); 
+        }
+        
+        [HttpPatch]
+        public async Task<IActionResult> UpadatePartiallyCategory()
+        {
+            return Ok(); 
+        }
+        
     }
 }

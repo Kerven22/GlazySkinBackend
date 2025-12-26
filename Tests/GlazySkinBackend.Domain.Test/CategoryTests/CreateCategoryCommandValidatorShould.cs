@@ -1,6 +1,6 @@
 using FluentAssertions;
-using GlazySkin.Domain.UseCases.CategoryUseCase.CreateCategoryUseCase;
-using GlazySkin.Domain.UseCases.CategoryUseCase.Models;
+using GlazySkin.Domain.UseCases.Category.CreateCategory;
+using GlazySkin.Domain.UseCases.Category.GetCategory;
 
 namespace GlazySkinBackend;
 
@@ -15,7 +15,7 @@ public class CreateCategoryCommandValidatorShould
 
     public static IEnumerable<object[]> GetInvalidCommand()
     {
-        var command = new CategoryCommand( "Anti-Age");
+        var command = new CreateCategoryCommand( "Anti-Age");
 
         yield return new object[] { command with { Name = "" } };
         yield return new object[] { command with { Name = "   " } };
@@ -24,7 +24,7 @@ public class CreateCategoryCommandValidatorShould
 
     [Theory]
     [MemberData(nameof(GetInvalidCommand))]
-    public void ReturnFauiler_WhenCommandIsInvalid(CategoryCommand categoryCommand)
+    public void ReturnFauiler_WhenCommandIsInvalid(CreateCategoryCommand categoryCommand)
     {
         var actual = sut.Validate(categoryCommand);
         actual.IsValid.Should().BeFalse(); 
@@ -33,7 +33,7 @@ public class CreateCategoryCommandValidatorShould
     [Fact]
     public void ReturnSucces_WhenCommandIsValid()
     {
-        var actual = sut.Validate(new CategoryCommand("Anit-Age"));
+        var actual = sut.Validate(new CreateCategoryCommand("Anit-Age"));
         actual.IsValid.Should().BeTrue(); 
 
     }

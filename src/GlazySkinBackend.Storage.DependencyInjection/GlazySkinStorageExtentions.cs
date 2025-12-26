@@ -1,24 +1,86 @@
+using System.Reflection;
 using GlazySkin.Domain;
-using GlazySkin.Domain.UseCases.CategoryUseCase.CreateCategoryUseCase;
-using GlazySkin.Domain.UseCases.CategoryUseCase.GetCategoryUseCase;
-using GlazySkin.Domain.UseCases.CategoryUseCase.GetSingleCategoryUseCase;
-using GlazySkinBackend.Stroage.Storage;
-using GlazySkinBackend.Stroage.Storage.CategoryStorage;
-using GlazySkinBackend.Stroage.Storages;
+using GlazySkin.Domain.UseCases.Cart;
+using GlazySkin.Domain.UseCases.Category.CreateCategory;
+using GlazySkin.Domain.UseCases.Category.DeleteCategory;
+using GlazySkin.Domain.UseCases.Category.GetCategory;
+using GlazySkin.Domain.UseCases.Category.UpdateCategory;
+using GlazySkin.Domain.UseCases.Order;
+using GlazySkin.Domain.UseCases.Order.CreateOrder;
+using GlazySkin.Domain.UseCases.Order.DeleteOreder;
+using GlazySkin.Domain.UseCases.Order.GetOrders;
+using GlazySkin.Domain.UseCases.Order.UpdateOrder;
+using GlazySkin.Domain.UseCases.Product.CreateProduct;
+using GlazySkin.Domain.UseCases.Product.DeleteProduct;
+using GlazySkin.Domain.UseCases.Product.GetProduct;
+using GlazySkin.Domain.UseCases.Product.GetProducts;
+using GlazySkin.Domain.UseCases.Product.UpdateProduc;
+using GlazySkin.Domain.UseCases.User.DeleteUser;
+using GlazySkin.Domain.UseCases.User.GetUser;
+using GlazySkin.Domain.UseCases.User.GetUsers;
+using GlazySkin.Domain.UseCases.User.SignIn;
+using GlazySkin.Domain.UseCases.User.SignOn;
+using GlazySkin.Domain.UseCases.User.UpdateUser;
+using GlazySkinBackend.Storage.Storages;
+using GlazySkinBackend.Storage.Storages.CartStorage;
+using GlazySkinBackend.Storage.Storages.CategoryStorage;
+using GlazySkinBackend.Storage.Storages.OrderStorage;
+using GlazySkinBackend.Storage.Storages.UserStorage;
+using GlazySkinBackend.Stroage.DbContexts;
+using GlazySkinBackend.Stroage.Storages.CategoryStorage;
+using GlazySkinBackend.Stroage.Storages.ProductStorage;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GlazySkinBackend.Storage.DependencyInjection;
 
 public static class GlazySkinStorageExtentions
 {
-    public static IServiceCollection AddStorageServices(this IServiceCollection service)
+    public static IServiceCollection AddStorageServices(this IServiceCollection service, string connectionString)
     {
         service
+            .AddScoped<IGetCategoriesStorage, GetCategoriesesStorage>()
+            .AddScoped<IGetOrdersStorage, GetOrdersStorage>()
+            .AddScoped<IGetProductsStorage, GetProductsStorage>()
+            .AddScoped<IGetUsersStorage, GetUsersStorage>();
+        
+        service
             .AddScoped<IGetCategoryStorage, GetCategoryStorage>()
+            .AddScoped<IGetOrderStorage, GetOrderStorage>()
+            .AddScoped<IGetProductStorage, GetProductStorage>()
+            .AddScoped<IGetUserStorage, GetUserStorage>();
+
+        service
             .AddScoped<ICreateCategoryStorage, CreateCategoryStorage>()
-            .AddScoped<IGetSingleCategoryStorage, GetSingleCategoryStorage>()
+            .AddScoped<ICreateCartStorage, CreateCartStorage>()
+            .AddScoped<ICreateOrderStorage, CreateOrderStorage>()
+            .AddScoped<ICreateProductStorage, CreateProductStorage>();
+
+        service
+            .AddScoped<IUpdateCategoryStorage, UpdateCategoryStorage>()
+            .AddScoped<IUpdateOrderStorage, UpdateOrderStorage>()
+            .AddScoped<IUpdateProductStorage, UpdateProductStorage>()
+            .AddScoped<IUpdateUserStorage, UpdateUserStorage>();
+        
+        service
+            .AddScoped<IDeleteCategoryStorage, DeleteCategoryStorage>()
+            .AddScoped<IDeleteOrderStorage, DeleteOrderStorage>()
+            .AddScoped<IDeleteProductStorage, DeleteProductStorage>()
+            .AddScoped<IDeleteUserStorage, DeleteUserStorage>();
+        
+        service
+            .AddScoped<IMomentProvider, MomentProvider>()
             .AddScoped<IGuidFactory, GuidFactory>();
 
+        service.AddScoped<IGetCategoryForDelete, GetCategoryStorage>();
+        
+        service.AddSqlServer<GlazySkinDbContext>(connectionString,
+            b => b.MigrationsAssembly(nameof(GlazySkinBackend)));
+
+        service.AddAutoMapper(config => config.AddMaps(Assembly.GetAssembly(typeof(GlazySkinDbContext)))); 
+
+        service.AddScoped<ISignOnStorage, SignOnStorage>();
+        service.AddScoped<ISignInStorage, SignInStorage>();
+        
         service.AddScoped<IUnitOfWork>(sp => new UnitOfWork(sp)); 
 
         return service;

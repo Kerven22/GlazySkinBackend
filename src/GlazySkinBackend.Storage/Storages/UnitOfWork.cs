@@ -3,9 +3,9 @@ using GlazySkinBackend.Stroage.DbContexts;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace GlazySkinBackend.Stroage.Storages;
+namespace GlazySkinBackend.Storage.Storages;
 
-public class UnitOfWork(IServiceProvider serviceProvider):IUnitOfWork
+internal class UnitOfWork(IServiceProvider serviceProvider):IUnitOfWork
 {
     public async Task<IUnitOfWorkScope> StartScope(CancellationToken cancellationToken)
     {
