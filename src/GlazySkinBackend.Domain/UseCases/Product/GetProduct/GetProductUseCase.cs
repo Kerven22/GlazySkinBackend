@@ -1,5 +1,8 @@
 using FluentValidation;
+using GlazySkin.Domain.Authorization;
+using GlazySkin.Domain.UseCases.Category;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
+using GlazySkin.Domain.UseCases.Category.Product;
 using GlazySkinBackend.Domain.Models;
 using GlazySkin.Domain.UseCases.Exceptions;
 
@@ -8,15 +11,18 @@ namespace GlazySkin.Domain.UseCases.Product.GetProduct;
 public class GetProductUseCase:IGetProductUseCase
 {
     private readonly IValidator<GetProductQuery> _validator;
+    private readonly IIntentionManager _intentionManager; 
     private readonly IGetCategoryStorage _getCategoryStorage;
     private readonly IGetProductStorage _getProductStorage; 
 
     public GetProductUseCase(
         IValidator<GetProductQuery> validator,
+        IIntentionManager intentionManager,
         IGetCategoryStorage getCategoryStorage, 
         IGetProductStorage getProductStorage)
     {
         _validator = validator;
+        _intentionManager = intentionManager; 
         _getCategoryStorage = getCategoryStorage;
         _getProductStorage = getProductStorage;
     }
@@ -24,6 +30,8 @@ public class GetProductUseCase:IGetProductUseCase
     public async Task<ProductDto> Execute(GetProductQuery query, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(query, cancellationToken);
+
+        _intentionManager.IsAllowed(ProductIntention.Get);
         
         var categoryExists = await _getCategoryStorage.CategoryExists(query.categoryId, cancellationToken);
         if (!categoryExists)

@@ -1,5 +1,7 @@
 using FluentValidation;
+using GlazySkin.Domain.Authorization;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
+using GlazySkin.Domain.UseCases.Category.Product;
 using GlazySkinBackend.Domain.Models;
 
 namespace GlazySkin.Domain.UseCases.Product.UpdateProduc;
@@ -7,12 +9,28 @@ namespace GlazySkin.Domain.UseCases.Product.UpdateProduc;
 internal class UpdateProductUseCase:IUpdateProductUseCase
 {
     private readonly IValidator<UpdateProductCommand> _validator;
+    private readonly IIntentionManager _intentionManager;
     private readonly IGetCategoryStorage _getCategoryStorage;
-    private readonly IUpdateProductStorage _storage; 
+    private readonly IUpdateProductStorage _storage;
+
+    public UpdateProductUseCase(
+        IValidator<UpdateProductCommand> validator,
+        IIntentionManager intentionManager,
+        IGetCategoryStorage getCategoryStorage,
+        IUpdateProductStorage storage)
+    {
+        _validator = validator;
+        _intentionManager = intentionManager;
+        _getCategoryStorage = getCategoryStorage;
+        _storage = storage; 
+    }
     
     public async Task<ProductDto> Execute(UpdateProductCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
+
+        _intentionManager.IsAllowed(ProductIntention.Update);
+        
         var categoryExists = await _getCategoryStorage.CategoryExists(command.CategoryId, cancellationToken);
         if (!categoryExists)
             throw new Exception("Category does not exists!");

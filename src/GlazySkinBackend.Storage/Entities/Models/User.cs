@@ -19,7 +19,5 @@ public class User
     public string? Address { get; set; }
     public DateTimeOffset RegistredAt { get; set; }
     
-    public Guid CartId { get; set; }
-    [ForeignKey(nameof(CartId))]
     public Cart Cart { get; set; }
 }

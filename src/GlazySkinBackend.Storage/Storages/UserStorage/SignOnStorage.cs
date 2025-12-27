@@ -26,8 +26,7 @@ internal class SignOnStorage(
             Email = email,
             PhoneNumber = phoneNumber,
             Age = age,
-            RegistredAt = _momentProvider.GetTime,
-            CartId = cartId
+            RegistredAt = _momentProvider.GetTime
         };
         await _dbContext.Users.AddAsync(user, cancellationToken);
         await _dbContext.SaveChangesAsync(cancellationToken);

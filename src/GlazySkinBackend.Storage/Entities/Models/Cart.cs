@@ -9,7 +9,8 @@ public class Cart
     public Guid CartId { get; set; }
     
     public Guid UserId { get; set; }
-    [ForeignKey(nameof(UserId))]
+    
+   // [ForeignKey(nameof(UserId))]
     public User User { get; set; }
     
     public ICollection<Product>? Products { get; set; }

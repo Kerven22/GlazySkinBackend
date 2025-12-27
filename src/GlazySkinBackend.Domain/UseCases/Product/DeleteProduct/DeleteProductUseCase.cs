@@ -1,20 +1,26 @@
 using FluentValidation;
+using GlazySkin.Domain.Authorization;
+using GlazySkin.Domain.UseCases.Category;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
+using GlazySkin.Domain.UseCases.Category.Product;
 
 namespace GlazySkin.Domain.UseCases.Product.DeleteProduct;
 
 internal class DeleteProductUseCase:IDeleteProductUseCase
 {
     private readonly IValidator<DeleteProductCommand> _validator;
+    private readonly IIntentionManager _intentionManager;
     private readonly IGetCategoryStorage _getCategoryStorage;
     private readonly IDeleteProductStorage _storage;
 
     public DeleteProductUseCase(
         IValidator<DeleteProductCommand> validator,
+        IIntentionManager intentionManager,
         IGetCategoryStorage getCategoryStorage,
         IDeleteProductStorage storage)
     {
         _validator = validator;
+        _intentionManager = intentionManager;
         _getCategoryStorage = getCategoryStorage;
         _storage = storage;
 
@@ -22,8 +28,8 @@ internal class DeleteProductUseCase:IDeleteProductUseCase
     public async Task Execute(DeleteProductCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
-        
-        //TODO IntentionManager
+
+        _intentionManager.IsAllowed(ProductIntention.Delete); 
 
         var categoryExists = await _getCategoryStorage.CategoryExists(command.CategoryId, cancellationToken);
         if (!categoryExists)
