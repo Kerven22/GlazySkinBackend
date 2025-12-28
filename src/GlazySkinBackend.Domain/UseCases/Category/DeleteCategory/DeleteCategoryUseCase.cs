@@ -27,7 +27,7 @@ internal class DeleteCategoryUseCase:IDeleteCategoryUseCase
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
 
-        _intentionManager.IsAllowed(CategoryIntention.Delete); 
+        _intentionManager.ThrowIfForbidden(CategoryIntention.Delete); 
 
         var categoryExists = await _getCategoryStorage.CategoryExists(command.categoryId, cancellationToken);
 

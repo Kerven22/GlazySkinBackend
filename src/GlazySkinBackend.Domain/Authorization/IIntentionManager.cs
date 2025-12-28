@@ -1,3 +1,5 @@
+using GlazySkin.Domain.UseCases.Exceptions;
+
 namespace GlazySkin.Domain.Authorization;
 
 public interface IIntentionManager
@@ -12,13 +14,13 @@ public static class IntentionManagerExtentions
         where TIntention : struct
     {
         if (!intentionManager.IsAllowed(intention))
-            throw new Exception(); 
+            throw new IntentionManagerException(); 
     }
 
     public static void ThrowIfForbiden<TIntention, TObject>(this IIntentionManager intentionManager,
         TIntention intention, TObject target) where TIntention: struct
     {
         if (!intentionManager.IsAllowed(intention, target))
-            throw new Exception();
+            throw new IntentionManagerException();
     }
 }

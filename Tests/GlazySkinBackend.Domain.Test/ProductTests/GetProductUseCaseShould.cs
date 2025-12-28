@@ -1,5 +1,6 @@
 using FluentAssertions;
 using FluentValidation;
+using GlazySkin.Domain.Authorization;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Exceptions;
 using GlazySkin.Domain.UseCases.Product.GetProduct;
@@ -18,12 +19,13 @@ public class GetProductUseCaseShould
     public GetProductUseCaseShould()
     {
         var categoryStorage = new Mock<IGetCategoryStorage>();
+        var intentionManager = new Mock<IIntentionManager>(); 
         var productStorage = new Mock<IGetProductStorage>();
         var validator = new Mock<IValidator<GetProductQuery>>();
         productStorageSetup = productStorage.Setup(p =>
             p.GetProduct(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>())); 
         categoryStorageSetup = categoryStorage.Setup(s => s.CategoryExists(It.IsAny<Guid>(), It.IsAny<CancellationToken>())); 
-        sut = new GetProductUseCase(validator.Object, categoryStorage.Object, productStorage.Object); 
+        sut = new GetProductUseCase(validator.Object,intentionManager.Object, categoryStorage.Object, productStorage.Object); 
     }
 
     [Fact]

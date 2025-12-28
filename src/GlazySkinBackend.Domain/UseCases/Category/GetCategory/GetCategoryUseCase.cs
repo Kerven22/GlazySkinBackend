@@ -25,13 +25,13 @@ internal class GetCategoryUseCase:IGetCategoryUseCase
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
 
-        _intentionManager.IsAllowed(CategoryIntention.Get);
+        _intentionManager.ThrowIfForbidden(CategoryIntention.Get);
             
-        var categoryDto = await _getCategoryStorage.GetGategory(command.CategoryId, cancellationToken);
+        var categoryDto = await _getCategoryStorage.CategoryExists(command.CategoryId, cancellationToken);
         
-        if (categoryDto is null)
+        if (!categoryDto)
             throw new CategoryNotFoundException(command.CategoryId); 
 
-        return categoryDto; 
+        return await _getCategoryStorage.GetGategory(command.CategoryId, cancellationToken);
     }
 }

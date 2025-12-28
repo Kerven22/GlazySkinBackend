@@ -25,4 +25,10 @@
       <ProjectReference Include="..\..\src\GlazySkinBackend.Domain\GlazySkinBackend.Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="CartTests\" />
+      <Folder Include="OrderTests\" />
+      <Folder Include="UserTests\" />
+    </ItemGroup>
+
 </Project>

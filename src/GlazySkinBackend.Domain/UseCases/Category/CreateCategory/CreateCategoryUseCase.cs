@@ -24,7 +24,7 @@ internal class CreateCategoryUseCase:ICreateCategoryUseCase
     {
         await _validator.ValidateAndThrowAsync(categoryCommand, cancellationToken);
 
-        _intentionManager.IsAllowed(CategoryIntention.Create);
+        _intentionManager.ThrowIfForbidden(CategoryIntention.Create);
         
         var category = await _storage.CreateCategory(categoryCommand.Name, cancellationToken);
 

@@ -31,7 +31,7 @@ public class GetProductUseCase:IGetProductUseCase
     {
         await _validator.ValidateAndThrowAsync(query, cancellationToken);
 
-        _intentionManager.IsAllowed(ProductIntention.Get);
+        _intentionManager.ThrowIfForbidden(ProductIntention.Get);
         
         var categoryExists = await _getCategoryStorage.CategoryExists(query.categoryId, cancellationToken);
         if (!categoryExists)

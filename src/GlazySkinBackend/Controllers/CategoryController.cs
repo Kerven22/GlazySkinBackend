@@ -52,7 +52,7 @@ namespace GlazySkinBackend.Controllers
             [FromServices] IUpdateCategoryUseCase updateCategoryUseCase,
             CancellationToken cancellationToken)
         {
-            var command = new CategoryUpdateCommand(categoryId,updateCategoryRequest.Title);
+            var command = new UpdateCategoryCommand(categoryId,updateCategoryRequest.Title);
             var categoryDto = await updateCategoryUseCase.Execute(command, cancellationToken);
             var result = _mapper.Map<UpdateCategoryResponse>(categoryDto); 
             return Ok(result); 

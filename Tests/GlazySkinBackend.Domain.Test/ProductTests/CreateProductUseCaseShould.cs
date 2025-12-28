@@ -1,6 +1,7 @@
 using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
+using GlazySkin.Domain.Authorization;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Exceptions;
 using GlazySkin.Domain.UseCases.Product.CreateProduct;
@@ -21,6 +22,7 @@ public class CreateProductUseCaseShould
     public CreateProductUseCaseShould()
     {
         var storage = new Mock<ICreateProductStorage>();
+        var intentionManager = new Mock<IIntentionManager>(); 
         var validator = new Mock<IValidator<CreateProductCommand>>();
         var getCategoryExists = new Mock<IGetCategoryStorage>();
 
@@ -28,7 +30,7 @@ public class CreateProductUseCaseShould
             s.CreateProduct(It.IsAny<Guid>(), It.IsAny<string>(), It.IsAny<decimal>(), It.IsAny<CancellationToken>()));
         validatorSetup = validator.Setup(s => s.Validate(It.IsAny<CreateProductCommand>()));
         categoryExist = getCategoryExists.Setup(s => s.CategoryExists(It.IsAny<Guid>(), It.IsAny<CancellationToken>())); 
-        sut = new CreateProductUseCase(storage.Object, validator.Object, getCategoryExists.Object); 
+        sut = new CreateProductUseCase(validator.Object,intentionManager.Object, storage.Object, getCategoryExists.Object); 
     }
 
     [Fact]
@@ -43,7 +45,7 @@ public class CreateProductUseCaseShould
     }
 
     [Fact]
-    public void SuccessfulCreatedProduct_WhenAllInputCorrect()
+    public void SuccessfullyCreatedProduct_WhenAllInputCorrect()
     {
         var categoryId = Guid.Parse("f62dc957-fa1a-4a37-bdeb-2b3097ccb1e7");
         var productDto = new ProductDto() { Id = Guid.Parse("7d93cb55-57db-40a5-ba1a-82b249a4c8bb"), CategoryId = categoryId ,Name = "Anti-Age", Price = 23.4m };

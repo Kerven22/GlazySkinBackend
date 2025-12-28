@@ -29,7 +29,7 @@ internal class DeleteProductUseCase:IDeleteProductUseCase
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
 
-        _intentionManager.IsAllowed(ProductIntention.Delete); 
+        _intentionManager.ThrowIfForbidden(ProductIntention.Delete); 
 
         var categoryExists = await _getCategoryStorage.CategoryExists(command.CategoryId, cancellationToken);
         if (!categoryExists)

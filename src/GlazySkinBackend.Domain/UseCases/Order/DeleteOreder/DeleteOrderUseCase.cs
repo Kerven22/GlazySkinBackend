@@ -23,7 +23,7 @@ internal class DeleteOrderUseCase:IDeleteOrderUseCase
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
         
-        _intentionManager.IsAllowed(OrederIntention.Delete);
+        _intentionManager.ThrowIfForbidden(OrederIntention.Delete);
         
         //TODO check order exist
         

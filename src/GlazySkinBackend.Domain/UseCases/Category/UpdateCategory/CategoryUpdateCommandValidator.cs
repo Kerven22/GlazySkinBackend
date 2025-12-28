@@ -3,7 +3,7 @@ using GlazySkin.Domain.UseCases.Exceptions;
 
 namespace GlazySkin.Domain.UseCases.Category.UpdateCategory;
 
-public class CategoryUpdateCommandValidator:AbstractValidator<CategoryUpdateCommand>
+public class CategoryUpdateCommandValidator:AbstractValidator<UpdateCategoryCommand>
 {
     public CategoryUpdateCommandValidator()
     {

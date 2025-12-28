@@ -32,7 +32,7 @@ public class CreateProductUseCase:ICreateProductUseCase
     {
         await _validator.ValidateAsync(command, cancellationToken);
 
-        _intentionManager.IsAllowed(ProductIntention.Create);
+        _intentionManager.ThrowIfForbidden(ProductIntention.Create);
 
         var categoryExist = await _getCategoryExist.CategoryExists(command.CategoryId, cancellationToken);
         if (!categoryExist)

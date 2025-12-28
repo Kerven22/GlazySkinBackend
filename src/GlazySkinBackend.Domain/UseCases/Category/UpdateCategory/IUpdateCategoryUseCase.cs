@@ -4,5 +4,5 @@ namespace GlazySkin.Domain.UseCases.Category.UpdateCategory;
 
 public interface IUpdateCategoryUseCase
 {
-    Task<CategoryDto> Execute(CategoryUpdateCommand categoryCommand, CancellationToken cancellationToken); 
+    Task<CategoryDto> Execute(UpdateCategoryCommand updateCategoryCommand, CancellationToken cancellationToken); 
 }

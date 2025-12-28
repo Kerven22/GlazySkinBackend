@@ -29,7 +29,7 @@ internal class UpdateProductUseCase:IUpdateProductUseCase
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
 
-        _intentionManager.IsAllowed(ProductIntention.Update);
+        _intentionManager.ThrowIfForbidden(ProductIntention.Update);
         
         var categoryExists = await _getCategoryStorage.CategoryExists(command.CategoryId, cancellationToken);
         if (!categoryExists)
