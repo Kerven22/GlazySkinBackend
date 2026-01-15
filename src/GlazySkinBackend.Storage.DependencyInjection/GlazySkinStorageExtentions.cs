@@ -38,7 +38,7 @@ public static class GlazySkinStorageExtentions
     public static IServiceCollection AddStorageServices(this IServiceCollection service, string connectionString)
     {
         service
-            .AddScoped<IGetCategoriesStorage, GetCategoriesesStorage>()
+            .AddScoped<IGetCategoriesStorage, GetCategoriesStorage>()
             .AddScoped<IGetOrdersStorage, GetOrdersStorage>()
             .AddScoped<IGetProductsStorage, GetProductsStorage>()
             .AddScoped<IGetUsersStorage, GetUsersStorage>();

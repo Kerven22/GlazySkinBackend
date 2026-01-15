@@ -14,14 +14,16 @@ internal class SignInUseCase(
     public async Task<(IIdentity identity, string token)> Execute(SignInCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAsync(command, cancellationToken);
+        
         var recognizedUser = await _signInStorage.FindUser(command.Login, cancellationToken);
         if (recognizedUser is null)
             throw new Exception("Login isn't correct"); //TODO recognized user exception
 
         var passwordMatches =
             _passwordManager.ComparePasswords(command.Password, recognizedUser.Salt, recognizedUser.PasswordHash);
+        
         if (!passwordMatches)
-            throw new Exception("Password isn't correct");//TODO password isn't correct exception
+            throw new Exception("Password isn't correct");   //TODO password isn't correct exception
 
         var token = await _encryptor.Encrypt(recognizedUser.Id.ToString(), _options.Value.Key, cancellationToken);
 

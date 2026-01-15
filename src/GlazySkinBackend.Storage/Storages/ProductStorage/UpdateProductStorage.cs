@@ -28,18 +28,15 @@ internal class UpdateProductStorage:IUpdateProductStorage
         CancellationToken cancellationToken)
     {
         
-        var productDto = new ProductDto()
-        { 
-            Id = productId,
-            CategoryId = categoryId,
-            Name = name,
-            Price = price
-        };
-        await _dbContext.Products
-            .ProjectTo<Product>(_mapper.ConfigurationProvider)
-            .FirstAsync(p=>p.ProductId==productId,cancellationToken);
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        var product = await _dbContext.Products
+            .Where(p=>p.CategoryId == categoryId && p.ProductId == productId)
+            .FirstAsync(cancellationToken);
+
+        product.Name = name;
+        product.Price = price; 
         
-        return productDto;
+        await _dbContext.SaveChangesAsync(cancellationToken);
+
+        return _mapper.Map<ProductDto>(product); 
     }
 }

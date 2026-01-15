@@ -20,6 +20,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Directory.Build.props = Directory.Build.props
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "E2E", "E2E\E2E.csproj", "{CF53D3BB-B2B2-4919-8EFC-B0F9641A8F40}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -50,6 +52,10 @@ Global
 		{FF7DA9F2-C93C-401A-A685-4A892F16A469}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FF7DA9F2-C93C-401A-A685-4A892F16A469}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FF7DA9F2-C93C-401A-A685-4A892F16A469}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF53D3BB-B2B2-4919-8EFC-B0F9641A8F40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF53D3BB-B2B2-4919-8EFC-B0F9641A8F40}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF53D3BB-B2B2-4919-8EFC-B0F9641A8F40}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF53D3BB-B2B2-4919-8EFC-B0F9641A8F40}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

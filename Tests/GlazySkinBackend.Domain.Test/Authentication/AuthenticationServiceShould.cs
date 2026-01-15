@@ -8,8 +8,7 @@ namespace GlazySkinBackend.Authentication;
 
 public class AuthenticationServiceShould
 {
-
-
+    
     public AuthenticationServiceShould()
     {
 

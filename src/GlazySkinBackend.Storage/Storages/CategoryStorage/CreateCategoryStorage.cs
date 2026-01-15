@@ -25,7 +25,7 @@ internal class CreateCategoryStorage:ICreateCategoryStorage
     }
     public async Task<CategoryDto> CreateCategory(string name, CancellationToken cancellationToken)
     {
-        var id = _guidFactory.Create();
+        var id = _guidFactory.Create;
         var category = new Category()
         {
             CategoryId = id, 
@@ -35,6 +35,7 @@ internal class CreateCategoryStorage:ICreateCategoryStorage
         await _dbContext.SaveChangesAsync(cancellationToken);
 
          return await _dbContext.Categories
+             .Where(c=>c.CategoryId == id)
              .ProjectTo<CategoryDto>(_mapper.ConfigurationProvider)
             .FirstAsync(cancellationToken);
     }

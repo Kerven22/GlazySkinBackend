@@ -24,11 +24,11 @@ public class ProductController(IMapper _mapper):ControllerBase
     {
         var query = new GetProductsQuery(categoryId);
         var productsDto = await getProductsUseCase.Execute(query, cancellationToken);
-        var result = _mapper.Map<IEquatable<GetProductResponse>>(productsDto);
+        var result = _mapper.Map<IEnumerable<GetProductResponse>>(productsDto);
         return Ok(result); 
     }
     
-    [HttpGet("{productId:guid}")]
+    [HttpGet("{productId:guid}", Name = "GetProduct")]
     public async Task<IActionResult> GetProduct(
         Guid categoryId,
         Guid productId,
@@ -37,7 +37,8 @@ public class ProductController(IMapper _mapper):ControllerBase
     {
         var query = new GetProductQuery(categoryId, productId);
         var productDto = await getProductUseCase.Execute(query, cancellationToken);
-        return Ok(_mapper.Map<GetProductResponse>(productDto)); 
+        var response = _mapper.Map<GetProductResponse>(productDto);
+        return Ok(response);
     }
 
     [HttpPost]
@@ -49,7 +50,11 @@ public class ProductController(IMapper _mapper):ControllerBase
     {
         var command = new CreateProductCommand(categoryId, productRequest.Title, productRequest.Price);
         var productDto = await createProduct.Execute(command, cancellationToken); 
-        return Ok(_mapper.Map<GetProductResponse>(productDto)); 
+        var response = _mapper.Map<GetProductResponse>(productDto);
+        return CreatedAtRoute(
+            routeName: nameof(GetProduct),
+            routeValues: new { categoryId = response.CategoryId, productId = response.ProductId },
+            value: response);
     }
 
     [HttpPut("{productId:guid}")]

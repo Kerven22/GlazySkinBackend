@@ -5,7 +5,7 @@ namespace GlazySkin.Domain.UseCases.User;
 
 public class UserIntentionResolver:IIntentionResolver<UserIntention>
 {
-    public bool IsAllowed<TIntention>(TIntention intention, IIdentity identity)
+    public bool IsAllowed(UserIntention intention, IIdentity identity)
     {
         return intention switch
         {

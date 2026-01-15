@@ -8,5 +8,6 @@ internal class CartConfiguration:IEntityTypeConfiguration<Cart>
 {
     public void Configure(EntityTypeBuilder<Cart> builder)
     {
+        builder.Property(p => p.Price).HasColumnType("money");
     }
 }

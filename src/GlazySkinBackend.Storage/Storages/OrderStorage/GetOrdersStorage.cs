@@ -25,4 +25,19 @@ internal class GetOrdersStorage:IGetOrdersStorage
             .ProjectTo<OrderDto>(_mapper.ConfigurationProvider)
             .ToArrayAsync(cancellationToken);
     }
+
+    public Task<IEnumerable<OrderDto>> GetOrderForUser(Guid userId, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<OrderDto>> GetOrdersInDay(DateTimeOffset dateTimeOffset, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<OrderDto>> GetOrdersInInterval(DateTimeOffset start, DateTimeOffset end, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
 }

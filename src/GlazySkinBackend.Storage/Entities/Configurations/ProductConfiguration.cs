@@ -8,12 +8,13 @@ internal class ProductConfiguration:IEntityTypeConfiguration<Product>
 {
     public void Configure(EntityTypeBuilder<Product> builder)
     {
-        builder.HasKey(p => p.ProductId);
-        builder.Property(p => p.Price).HasColumnType("decimal(18,2)"); 
 
         builder.HasOne(p => p.Category)
             .WithMany(c => c.Products)
             .HasForeignKey(p => p.CategoryId)
-            .OnDelete(DeleteBehavior.Cascade); 
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Property(p => p.Price)
+            .HasColumnType("money"); 
     }
 }

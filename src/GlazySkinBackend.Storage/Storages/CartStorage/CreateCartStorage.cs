@@ -11,7 +11,7 @@ internal class CreateCartStorage(
 {
     public async Task<Guid> CreateCart(CancellationToken cancellationToken)
     {
-        var cartId = _guidFactory.Create();
+        var cartId = _guidFactory.Create;
         var cart = new Cart { CartId = cartId }; 
         await _dbContext.Carts.AddAsync(cart, cancellationToken);
         return cartId;

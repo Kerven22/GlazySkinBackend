@@ -5,7 +5,7 @@ namespace GlazySkin.Domain.UseCases.Category.Order;
 
 public class OrderIntentionResolver:IIntentionResolver<OrederIntention>
 {
-    public bool IsAllowed<TIntention>(TIntention intention, IIdentity identity)
+    public bool IsAllowed(OrederIntention intention, IIdentity identity)
     {
         return intention switch
         {

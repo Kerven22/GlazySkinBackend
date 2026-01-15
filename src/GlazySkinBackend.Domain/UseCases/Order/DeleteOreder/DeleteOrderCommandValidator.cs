@@ -8,6 +8,5 @@ internal class DeleteOrderCommandValidator:AbstractValidator<DeleteOrderCommand>
     public DeleteOrderCommandValidator()
     {
         RuleFor(c => c.OrderId).NotEmpty().WithErrorCode(ValidationErrorCode.Empty);
-        RuleFor(c => c.UserId).NotEmpty().WithErrorCode(ValidationErrorCode.Empty);
     }
 }

@@ -1,10 +1,14 @@
 using FluentValidation;
 using GlazySkin.Domain.Authentication;
 using GlazySkin.Domain.Authorization;
+using GlazySkin.Domain.Monitoring;
+using GlazySkin.Domain.UseCases.Category;
 using GlazySkin.Domain.UseCases.Category.CreateCategory;
 using GlazySkin.Domain.UseCases.Category.DeleteCategory;
 using GlazySkin.Domain.UseCases.Category.GetCategories;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
+using GlazySkin.Domain.UseCases.Category.Order;
+using GlazySkin.Domain.UseCases.Category.Product;
 using GlazySkin.Domain.UseCases.Category.UpdateCategory;
 using GlazySkin.Domain.UseCases.Order;
 using GlazySkin.Domain.UseCases.Order.CreateOrder;
@@ -17,6 +21,7 @@ using GlazySkin.Domain.UseCases.Product.GetProduct;
 using GlazySkin.Domain.UseCases.Product.GetProducts;
 using GlazySkin.Domain.UseCases.Product.UpdateProduc;
 using GlazySkin.Domain.UseCases.ProductUseCases.Models;
+using GlazySkin.Domain.UseCases.User;
 using GlazySkin.Domain.UseCases.User.DeleteUser;
 using GlazySkin.Domain.UseCases.User.GetUser;
 using GlazySkin.Domain.UseCases.User.GetUsers;
@@ -76,7 +81,14 @@ public static class GlazySkinDomainExtentions
         services.AddScoped<IPasswordManager, PasswordManager>();
         services.AddScoped<ISymmetricDecryptor, AesSymmetricEncryptorDecryptor>();
         services.AddScoped<ISymmetricEncryptor, AesSymmetricEncryptorDecryptor>();
-        
+
+        services.AddSingleton<DomainMetrics>();
+
+
+        services.AddScoped<IIntentionResolver, CategoryIntentionResolvers>(); 
+        services.AddScoped<IIntentionResolver, ProductIntentionResolver>();
+        services.AddScoped<IIntentionResolver, OrderIntentionResolver>();
+        services.AddScoped<IIntentionResolver, UserIntentionResolver>();
         
         return services; 
     }

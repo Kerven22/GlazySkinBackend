@@ -37,6 +37,6 @@ internal class DeleteProductUseCase:IDeleteProductUseCase
         
         //TODO check product exist
         
-        _storage.DeleteProduct(command.CategoryId, command.ProductId);
+        await _storage.DeleteProduct(command.CategoryId, command.ProductId, cancellationToken);
     }
 }

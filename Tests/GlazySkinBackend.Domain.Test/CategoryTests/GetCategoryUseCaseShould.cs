@@ -47,7 +47,7 @@ public class GetCategoryUseCaseShould
     {
         var command = new GetCategoryCommand(Guid.Parse("b02b3b93-c35a-4e23-a890-e25ed54e187f"));
         
-        intentionManagerSetup.Returns(false);
+        intentionManagerSetup.Returns(true);
         
         await sut.Invoking(c => c.Execute( command, CancellationToken.None))
             .Should().ThrowAsync<CategoryNotFoundException>(); 

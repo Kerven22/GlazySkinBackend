@@ -13,7 +13,7 @@ public class Order
     
     public Guid ProductId { get; set; }
     
-    public Guid? CartId { get; set; }
+    public Guid CartId { get; set; }
     
     
     public DateTimeOffset OrderCreatedAt { get; set; }

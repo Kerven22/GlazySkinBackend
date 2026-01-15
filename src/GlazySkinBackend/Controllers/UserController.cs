@@ -5,6 +5,7 @@ using GlazySkin.Domain.UseCases.User.GetUsers;
 using GlazySkin.Domain.UseCases.User.SignIn;
 using GlazySkin.Domain.UseCases.User.SignOn;
 using GlazySkin.Domain.UseCases.User.UpdateUser;
+using GlazySkinBackend.Authentication;
 using GlazySkinBackend.Models.Requests.ForGet;
 using GlazySkinBackend.Models.Requests.ForPost;
 using GlazySkinBackend.Models.Requests.ForUpdate;
@@ -25,18 +26,23 @@ public class UserController(IMapper _mapper):ControllerBase
     {
         var command = _mapper.Map<SignOnCommand>(userSignOn); 
         var result = await signOnUseCase.Execute(command, cancellationToken);
-        return Ok(result);
+        if (result)
+            return Ok(result);
+        else
+            return BadRequest(result);
     }
 
     [HttpPost("signin")]
     public async Task<IActionResult> SignIn(
         [FromBody] SignInRequest signInRequest,
         [FromServices] ISignInUseCase signInUseCase,
+        [FromServices] IAuthTokenStorage authTokenStorage,
         CancellationToken cancellationToken)
     {
         var command = new SignInCommand(signInRequest.Login, signInRequest.Password);
         var (identity, token) = await signInUseCase.Execute(command,cancellationToken); 
-        return Ok(token); 
+        authTokenStorage.Store(HttpContext, token);
+        return Ok(identity); //TODO should return api identity
     }
 
     [HttpGet("{userId:guid}")]
@@ -52,7 +58,7 @@ public class UserController(IMapper _mapper):ControllerBase
 
     [HttpGet]
     public async Task<IActionResult> GetUsers(
-        [FromBody] GetUsersRequest getUsersRequest,
+        [FromQuery] GetUsersRequest getUsersRequest,
         [FromServices] IGetUsersUseCase getUsersUseCase,
         CancellationToken cancellationToken)
     {

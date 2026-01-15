@@ -14,7 +14,7 @@ internal class SignOnStorage(
     public async Task SignOn(string login, byte[] passwordHash, byte[] salt, string firstName, string secondName, string email,
         string phoneNumber, int age, Guid cartId,CancellationToken cancellationToken)
     {
-        var userId = _generatorGuid.Create();
+        var userId = _generatorGuid.Create;
         var user = new User()
         {
             UserId = userId,

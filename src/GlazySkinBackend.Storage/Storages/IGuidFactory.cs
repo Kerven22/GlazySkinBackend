@@ -2,10 +2,10 @@ namespace GlazySkinBackend.Storage.Storages;
 
 internal interface IGuidFactory
 {
-    Guid Create(); 
+    Guid Create { get; } 
 }
 
 internal class GuidFactory:IGuidFactory
 {
-    public Guid Create() => Guid.NewGuid();
+    public Guid Create => Guid.NewGuid();
 }

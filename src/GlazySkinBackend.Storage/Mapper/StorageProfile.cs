@@ -11,14 +11,16 @@ internal class StorageProfile:Profile
     {
         CreateMap<Category, CategoryDto>()
             .ForMember(d=>d.Id, s=>s.MapFrom(c=>c.CategoryId)) 
-            .ForMember(d=>d.Name, s=>s.MapFrom(c=>c.Name));
+            .ForMember(d=>d.Name, s=>s.MapFrom(c=>c.Name)).ReverseMap();
         
         CreateMap<User, UserDto>().ReverseMap();
 
         CreateMap<Order, OrderDto>()
-            .ForMember(d => d.CreatedAt, s => s.MapFrom(o => o.OrderCreatedAt));
+            .ForMember(d => d.CreatedAt, s => s.MapFrom(o => o.OrderCreatedAt))
+            .ForMember(d => d.OrderId, s => s.MapFrom(o => o.OrederId));
 
         CreateMap<Product, ProductDto>()
-            .ForMember(d => d.Id, s => s.MapFrom(p => p.ProductId));
+            .ForMember(d => d.Id, s => s.MapFrom(p => p.ProductId))
+            .ForMember(d => d.CategoryId ,s => s.MapFrom(p => p.CategoryId));
     }
 }

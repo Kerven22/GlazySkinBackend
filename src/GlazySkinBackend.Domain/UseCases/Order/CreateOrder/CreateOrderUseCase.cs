@@ -1,4 +1,6 @@
 using FluentValidation;
+using GlazySkin.Domain.Authorization;
+using GlazySkin.Domain.UseCases.Category.Order;
 using GlazySkinBackend.Domain.Models;
 
 namespace GlazySkin.Domain.UseCases.Order.CreateOrder;
@@ -6,17 +8,24 @@ namespace GlazySkin.Domain.UseCases.Order.CreateOrder;
 internal class CreateOrderUseCase:ICreateOrderUseCase
 {
     private readonly IValidator<CreateOrderCommand> _validator;
-    private readonly IGetOrderStorage _storage; 
+    private readonly IIntentionManager _intentionManager;
+    private readonly ICreateOrderStorage _storage; 
     public CreateOrderUseCase(
         IValidator<CreateOrderCommand> validator,
-        IGetOrderStorage storage)
+        IIntentionManager intentionManager, 
+        ICreateOrderStorage storage)
     {
         _validator = validator;
+        _intentionManager = intentionManager;
         _storage = storage; 
     }
     public async Task<OrderDto> Execute(CreateOrderCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
-        throw new NotImplementedException();
+        
+        _intentionManager.ThrowIfForbidden(OrederIntention.Create);
+        
+        return await _storage.CreateOrder(command.UserId, command.CategoryId, command.ProductId, command.CartId,
+            cancellationToken); 
     }
 }

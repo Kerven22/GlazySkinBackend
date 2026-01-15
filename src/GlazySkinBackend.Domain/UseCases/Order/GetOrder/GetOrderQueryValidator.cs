@@ -7,7 +7,6 @@ internal class GetOrderQueryValidator:AbstractValidator<GetOrderQuery>
 {
     public GetOrderQueryValidator()
     {
-        RuleFor(q => q.UserId).NotEmpty().WithErrorCode(ValidationErrorCode.Empty); 
         RuleFor(q => q.OderId).NotEmpty().WithErrorCode(ValidationErrorCode.Empty); 
     }
 }

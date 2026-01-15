@@ -5,7 +5,7 @@ namespace GlazySkin.Domain.UseCases.Category.Product;
 
 public class ProductIntentionResolver:IIntentionResolver<ProductIntention>
 {
-    public bool IsAllowed<TIntention>(TIntention intention, IIdentity identity)
+    public bool IsAllowed(ProductIntention intention, IIdentity identity)
     {
         return intention switch
         {

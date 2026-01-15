@@ -9,11 +9,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace GlazySkin.Domain.Migrations
+namespace GlazySkinBackend.Migrations
 {
     [DbContext(typeof(GlazySkinDbContext))]
-    [Migration("20251227032635_AddingSomeConfigurations")]
-    partial class AddingSomeConfigurations
+    [Migration("20260102075938_AddConfigurationForProductPriceType")]
+    partial class AddConfigurationForProductPriceType
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -32,7 +32,7 @@ namespace GlazySkin.Domain.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal?>("Price")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("money");
 
                     b.Property<int?>("Quantity")
                         .HasColumnType("int");
@@ -106,7 +106,7 @@ namespace GlazySkin.Domain.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("money");
 
                     b.HasKey("ProductId");
 

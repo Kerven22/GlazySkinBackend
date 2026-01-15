@@ -13,18 +13,17 @@ public class ApiProfile:Profile
     public ApiProfile()
     {
         CreateMap<UserSignOnRequest, SignOnCommand>();
-        
-        CreateMap<CategoryDto, UpdateCategoryResponse>()
-            .ForMember(c => c.CategoryId, s => s.MapFrom(c => c.Id))
-            .ForMember(c => c.Title, s => s.MapFrom(c => c.Name));
 
-        CreateMap<OrderDto, GetOrderResponse>();
+        CreateMap<CategoryDto, UpdateCategoryResponse>().ReverseMap();
+
+        CreateMap<OrderDto, GetOrderResponse>().ReverseMap();
 
         CreateMap<GetProductResponse, ProductDto>()
             .ForMember(d => d.Id, s => s.MapFrom(p => p.ProductId))
             .ForMember(d => d.Name, s => s.MapFrom(p => p.Title))
             .ForMember(d => d.CategoryId, s => s.MapFrom(p => p.CategoryId))
-            .ForMember(d => d.Price, s => s.MapFrom(p => p.Price));
+            .ForMember(d => d.Price, s => s.MapFrom(p => p.Price))
+            .ReverseMap();
 
         CreateMap<UserDto, GetUserResponse>();
     }

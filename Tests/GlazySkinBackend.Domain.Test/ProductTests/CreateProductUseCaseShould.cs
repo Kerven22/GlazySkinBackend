@@ -3,6 +3,7 @@ using FluentValidation;
 using FluentValidation.Results;
 using GlazySkin.Domain.Authorization;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
+using GlazySkin.Domain.UseCases.Category.Product;
 using GlazySkin.Domain.UseCases.Exceptions;
 using GlazySkin.Domain.UseCases.Product.CreateProduct;
 using GlazySkin.Domain.UseCases.ProductUseCases.Models;
@@ -18,11 +19,12 @@ public class CreateProductUseCaseShould
     private readonly ISetup<ICreateProductStorage, Task<ProductDto>> stroageSetup;
     private readonly ISetup<IValidator<CreateProductCommand>, ValidationResult> validatorSetup;
     private readonly ISetup<IGetCategoryStorage, Task<bool>> categoryExist;
+    private readonly Mock<IIntentionManager> intentionManager;
 
     public CreateProductUseCaseShould()
     {
         var storage = new Mock<ICreateProductStorage>();
-        var intentionManager = new Mock<IIntentionManager>(); 
+        intentionManager = new Mock<IIntentionManager>(); 
         var validator = new Mock<IValidator<CreateProductCommand>>();
         var getCategoryExists = new Mock<IGetCategoryStorage>();
 
@@ -33,6 +35,22 @@ public class CreateProductUseCaseShould
         sut = new CreateProductUseCase(validator.Object,intentionManager.Object, storage.Object, getCategoryExists.Object); 
     }
 
+    [Fact]
+    public async Task ThrowIntentionManagerException_WhenActionIsNotAllowed()
+    {
+        var categoryId = Guid.Parse("981B46EB-F39F-4455-B24A-C2126A672BDE");
+        var title = "Anti_Test";
+        var price = 50;
+        
+        var command = new CreateProductCommand(categoryId, title, price);
+
+        await sut.Invoking(s => s.Execute(command, CancellationToken.None))
+            .Should().ThrowAsync<IntentionManagerException>(); 
+        
+        intentionManager.Verify(m=>m.IsAllowed(ProductIntention.Create));
+    }
+    
+    
     [Fact]
     public void ThrowCategoryNotFoundException_WhenNotFoundMatchingCategory()
     {

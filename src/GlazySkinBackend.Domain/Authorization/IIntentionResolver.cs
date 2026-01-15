@@ -7,8 +7,8 @@ public interface IIntentionResolver
     
 }
 
-public interface IIntentionResolver<TIntention> : IIntentionResolver
+public interface IIntentionResolver<in TIntention> : IIntentionResolver
 {
-    bool IsAllowed<TIntention>(TIntention intention, IIdentity identity);
+    bool IsAllowed(TIntention intention, IIdentity identity);
     bool IsAllowed<TIntention, TObject>(TIntention intention, IIdentity identity, TObject target);
 }

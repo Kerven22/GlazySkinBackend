@@ -40,8 +40,11 @@ namespace GlazySkinBackend.Controllers
             CancellationToken cancellationToken)
         {
             var command = new CreateCategoryCommand(request.Title); 
-            await categoryUseCase.Execute(command, cancellationToken);
-            return CreatedAtRoute(nameof(GetSingleCategory), new { command.Name }); 
+            var categoryDto = await categoryUseCase.Execute(command, cancellationToken);
+            return CreatedAtRoute(
+                routeName:nameof(GetSingleCategory),
+                routeValues:new{Id=categoryDto.Id},
+                value: categoryDto); 
         }
 
         

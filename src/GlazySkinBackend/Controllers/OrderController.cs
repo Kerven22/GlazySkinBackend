@@ -24,16 +24,16 @@ public class OrderController(IMapper _mapper):ControllerBase
         CancellationToken cancellationToken)
     {
         var orders = await getOrdersUseCase.Execute(cancellationToken);
-        return Ok(_mapper.Map<GetOrderResponse>(orders));
+        return Ok(_mapper.Map<IEnumerable<GetOrderResponse>>(orders));
     }
 
-    [HttpGet("{orderid:guid}")]
+    [HttpGet("{orderId:guid}")]
     public async Task<IActionResult> GetOrder(
-        [FromBody]GetOrderRequest getOrderRequest,
+        Guid orderId,
         [FromServices] IGetOrderUseCase getOrderUseCase,
         CancellationToken cancellationToken)
     {
-        var command = new GetOrderQuery(getOrderRequest.OrderId, getOrderRequest.UserId);
+        var command = new GetOrderQuery(orderId);
         var order = await getOrderUseCase.Execute(command, cancellationToken); 
         return Ok(_mapper.Map<OrderDto>(order)); 
     }
@@ -45,7 +45,7 @@ public class OrderController(IMapper _mapper):ControllerBase
         CancellationToken cancellationToken)
     {
         var command = new CreateOrderCommand(createOrderRequest.UserId, createOrderRequest.CategoryId,
-            createOrderRequest.ProductId);
+            createOrderRequest.ProductId, createOrderRequest.CartId);
         var productDto = await orderUseCase.Execute(command, cancellationToken);  
         return Ok(_mapper.Map<GetOrderResponse>(productDto)); 
     }
@@ -66,11 +66,10 @@ public class OrderController(IMapper _mapper):ControllerBase
     [HttpDelete("{orderId:guid}")]
     public async Task<IActionResult> DeleteOrder(
         Guid orderId,
-        [FromBody] DeleteOrderRequest deleteOrderRequest,
         [FromServices] IDeleteOrderUseCase deleteOrderUseCase,
         CancellationToken cancellationToken)
     {
-        var command = new DeleteOrderCommand(orderId, deleteOrderRequest.UserId);
+        var command = new DeleteOrderCommand(orderId);
         await deleteOrderUseCase.Execute(command, cancellationToken);
         return NoContent();
     }
