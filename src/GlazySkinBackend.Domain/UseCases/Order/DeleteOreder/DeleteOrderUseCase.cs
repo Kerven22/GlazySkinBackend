@@ -2,10 +2,11 @@ using FluentValidation;
 using GlazySkin.Domain.Authorization;
 using GlazySkin.Domain.UseCases.Category;
 using GlazySkin.Domain.UseCases.Category.Order;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Order.DeleteOreder;
 
-internal class DeleteOrderUseCase:IDeleteOrderUseCase
+internal class DeleteOrderUseCase:IRequestHandler<DeleteOrderCommand, bool>
 {
     private readonly IValidator<DeleteOrderCommand> _validator;
     private readonly IIntentionManager _intentionManager; 
@@ -19,7 +20,7 @@ internal class DeleteOrderUseCase:IDeleteOrderUseCase
         _intentionManager = intentionManager; 
         _storage = storage; 
     }
-    public async Task<bool> Execute(DeleteOrderCommand command, CancellationToken cancellationToken)
+    public async Task<bool> Handle(DeleteOrderCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
         

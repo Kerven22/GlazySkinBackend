@@ -1,8 +1,9 @@
 using FluentValidation;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.User.DeleteUser;
 
-internal class DeleteUserUseCase:IDeleteUserUseCase
+internal class DeleteUserUseCase:IRequestHandler<DeleteUserCommand>
 {
     private readonly IValidator<DeleteUserCommand> _validator;
     private readonly IDeleteUserStorage _storage;
@@ -14,7 +15,7 @@ internal class DeleteUserUseCase:IDeleteUserUseCase
         _validator = validator;
         _storage = storage; 
     }
-    public async Task Execute(DeleteUserCommand command, CancellationToken cancellationToken)
+    public async Task Handle(DeleteUserCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
         //TODO IntentionManger

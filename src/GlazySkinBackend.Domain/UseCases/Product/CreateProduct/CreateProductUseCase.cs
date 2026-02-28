@@ -6,10 +6,11 @@ using GlazySkin.Domain.UseCases.Category.Product;
 using GlazySkin.Domain.UseCases.Exceptions;
 using GlazySkin.Domain.UseCases.ProductUseCases.Models;
 using GlazySkinBackend.Domain.Models;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Product.CreateProduct;
 
-public class CreateProductUseCase:ICreateProductUseCase
+public class CreateProductUseCase:IRequestHandler<CreateProductCommand, ProductDto>
 {
     private readonly IValidator<CreateProductCommand> _validator;
     private readonly IIntentionManager _intentionManager; 
@@ -28,7 +29,7 @@ public class CreateProductUseCase:ICreateProductUseCase
         _getCategoryExist = getCategoryExist;
     }
     
-    public async Task<ProductDto> Execute(CreateProductCommand command, CancellationToken cancellationToken)
+    public async Task<ProductDto> Handle(CreateProductCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAsync(command, cancellationToken);
 

@@ -1,12 +1,14 @@
 using FluentValidation;
 using GlazySkin.Domain.Authorization;
+using GlazySkin.Domain.Monitoring;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Exceptions;
 using GlazySkinBackend.Domain.Models;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Category.UpdateCategory;
 
-internal class UpdateCategoryUseCase:IUpdateCategoryUseCase
+internal class UpdateCategoryUseCase:IRequestHandler<UpdateCategoryCommand, CategoryDto>
 {
     private readonly IValidator<UpdateCategoryCommand> _validator;
     private readonly IIntentionManager _intentionManager; 
@@ -26,12 +28,12 @@ internal class UpdateCategoryUseCase:IUpdateCategoryUseCase
     }
     
     
-    public async Task<CategoryDto> Execute(UpdateCategoryCommand command, CancellationToken cancellationToken)
+    public async Task<CategoryDto> Handle (UpdateCategoryCommand command, CancellationToken cancellationToken)
     {
-        await _validator.ValidateAndThrowAsync(command, cancellationToken);
+         await _validator.ValidateAndThrowAsync(command, cancellationToken);
 
         _intentionManager.ThrowIfForbidden(CategoryIntention.Update);
-        
+    
         var categoryExists = await _getCategoryStorage.CategoryExists(command.categoyId, cancellationToken);
         if (!categoryExists)
             throw new CategoryNotFoundException(command.categoyId);

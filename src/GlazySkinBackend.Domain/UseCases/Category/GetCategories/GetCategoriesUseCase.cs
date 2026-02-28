@@ -2,37 +2,25 @@ using GlazySkin.Domain.Authorization;
 using GlazySkin.Domain.Monitoring;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkinBackend.Domain.Models;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Category.GetCategories;
 
-internal class GetCategoriesUseCase:IGetCategoriesUseCase
+internal class GetCategoriesUseCase:IRequestHandler<GetCategoriesQuery, IEnumerable<CategoryDto>>
 {
     private readonly IIntentionManager _intentionManager; 
     private readonly IGetCategoriesStorage _categoriesStorage;
-    private readonly DomainMetrics _metrics;
     public GetCategoriesUseCase(
         IIntentionManager intentionManager,
-        IGetCategoriesStorage categoriesStorage,
-        DomainMetrics metrics)
+        IGetCategoriesStorage categoriesStorage)
     {
         _intentionManager = intentionManager; 
         _categoriesStorage = categoriesStorage;
-        _metrics = metrics; 
     }
-    public async Task<IEnumerable<CategoryDto>> Execute(CancellationToken cancellationToken)
+    public async Task<IEnumerable<CategoryDto>> Handle(GetCategoriesQuery query, CancellationToken cancellationToken)
     {
-        try
-        {
-            _intentionManager.IsAllowed(CategoryIntention.Get); 
-            var resutl = await _categoriesStorage.GetAllCategories(cancellationToken);
-            _metrics.CategoriesFetch(true);
-            return resutl;
-        }
-        catch (Exception e)
-        {
-            _metrics.CategoriesFetch(false);
-            throw;
-        }
-
+            _intentionManager.IsAllowed(CategoryIntention.Get);
+            await Task.Delay(2000);
+            return await _categoriesStorage.GetAllCategories(cancellationToken);
     }
 }

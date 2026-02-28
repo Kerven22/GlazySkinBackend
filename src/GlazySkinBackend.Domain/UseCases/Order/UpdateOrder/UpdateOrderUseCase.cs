@@ -2,10 +2,11 @@ using FluentValidation;
 using GlazySkin.Domain.Authorization;
 using GlazySkin.Domain.UseCases.Category.Order;
 using GlazySkinBackend.Domain.Models;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Order.UpdateOrder;
 
-public class UpdateOrderUseCase:IUpdateOrderUseCase
+public class UpdateOrderUseCase:IRequestHandler<UpdateOrderCommand, OrderDto>
 {
     private readonly IValidator<UpdateOrderCommand> _validator;
     private readonly IIntentionManager _intentionManager;
@@ -21,7 +22,7 @@ public class UpdateOrderUseCase:IUpdateOrderUseCase
         _storage = storage; 
     }
     
-    public async Task<OrderDto> Execute(UpdateOrderCommand command, CancellationToken cancellationToken)
+    public async Task<OrderDto> Handle(UpdateOrderCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
         

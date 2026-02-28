@@ -1,15 +1,16 @@
 using FluentValidation;
 using GlazySkin.Domain.Authentication;
 using GlazySkin.Domain.UseCases.Cart;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.User.SignOn;
 
 internal class SignOnUseCase(
     IValidator<SignOnCommand> _validator,
     IPasswordManager _passwordManager,
-    IUnitOfWork _unitOfWork) :ISignOnUseCase
+    IUnitOfWork _unitOfWork) :IRequestHandler<SignOnCommand, bool>
 {
-    public async Task<bool> Execute(SignOnCommand command, CancellationToken cancellationToken)
+    public async Task<bool> Handle(SignOnCommand command, CancellationToken cancellationToken)
     {
             await _validator.ValidateAsync(command, cancellationToken);
             var(salt, password) = _passwordManager.GeneratePasswordParts(command.Password);

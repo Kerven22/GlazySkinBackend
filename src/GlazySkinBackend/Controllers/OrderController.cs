@@ -10,43 +10,41 @@ using GlazySkinBackend.Models.Requests.ForGet;
 using GlazySkinBackend.Models.Requests.ForPost;
 using GlazySkinBackend.Models.Requests.ForUpdate;
 using GlazySkinBackend.Models.Responses.ForGet;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GlazySkinBackend.Controllers;
 
 [ApiController]
 [Route("orders")]
-public class OrderController(IMapper _mapper):ControllerBase
+public class OrderController(IMapper _mapper, ISender _send):ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> GetOrders(
-        [FromServices] IGetOrdersUseCase getOrdersUseCase,
         CancellationToken cancellationToken)
     {
-        var orders = await getOrdersUseCase.Execute(cancellationToken);
+        var orders = await _send.Send(cancellationToken);
         return Ok(_mapper.Map<IEnumerable<GetOrderResponse>>(orders));
     }
 
     [HttpGet("{orderId:guid}")]
     public async Task<IActionResult> GetOrder(
         Guid orderId,
-        [FromServices] IGetOrderUseCase getOrderUseCase,
         CancellationToken cancellationToken)
     {
         var command = new GetOrderQuery(orderId);
-        var order = await getOrderUseCase.Execute(command, cancellationToken); 
+        var order = await _send.Send(command, cancellationToken); 
         return Ok(_mapper.Map<OrderDto>(order)); 
     }
 
     [HttpPost]
     public async Task<IActionResult> CreateOrder(
         [FromBody] CreateOrderRequest createOrderRequest,
-        [FromServices] ICreateOrderUseCase orderUseCase,
         CancellationToken cancellationToken)
     {
         var command = new CreateOrderCommand(createOrderRequest.UserId, createOrderRequest.CategoryId,
             createOrderRequest.ProductId, createOrderRequest.CartId);
-        var productDto = await orderUseCase.Execute(command, cancellationToken);  
+        var productDto = await _send.Send(command, cancellationToken);  
         return Ok(_mapper.Map<GetOrderResponse>(productDto)); 
     }
 
@@ -54,23 +52,21 @@ public class OrderController(IMapper _mapper):ControllerBase
     public async Task<IActionResult> UpdateOrder(
         Guid orderId, 
         [FromBody] UpdateOrderRequest updateOrderRequest,
-        [FromServices] IUpdateOrderUseCase updateOrderUseCase,
         CancellationToken cancellationToken)
     {
         var command = new UpdateOrderCommand(orderId, updateOrderRequest.UserId, updateOrderRequest.CategoryId,
             updateOrderRequest.ProductId);
-        var orderDto = await updateOrderUseCase.Execute(command, cancellationToken);
+        var orderDto = await _send.Send(command, cancellationToken);
         return Ok(_mapper.Map<GetOrderResponse>(orderDto));
     }
 
     [HttpDelete("{orderId:guid}")]
     public async Task<IActionResult> DeleteOrder(
         Guid orderId,
-        [FromServices] IDeleteOrderUseCase deleteOrderUseCase,
         CancellationToken cancellationToken)
     {
         var command = new DeleteOrderCommand(orderId);
-        await deleteOrderUseCase.Execute(command, cancellationToken);
+        await _send.Send(command, cancellationToken);
         return NoContent();
     }
     

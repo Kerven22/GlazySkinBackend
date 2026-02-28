@@ -2,6 +2,7 @@ using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
 using GlazySkin.Domain.Authorization;
+using GlazySkin.Domain.Monitoring;
 using GlazySkin.Domain.UseCases.Category;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Category.UpdateCategory;
@@ -44,7 +45,7 @@ public class UpdateCategoryUseCaseShould
 
         intentionManagerSetup.Returns(false);
 
-        await sut.Invoking(u => u.Execute(command, CancellationToken.None)).Should()
+        await sut.Invoking(u => u.Handle(command, CancellationToken.None)).Should()
             .ThrowAsync<IntentionManagerException>(); 
         intentionManager.Verify(i=>i.IsAllowed(CategoryIntention.Update));
     }
@@ -57,7 +58,7 @@ public class UpdateCategoryUseCaseShould
         var command = new UpdateCategoryCommand(categoryId, title);
 
         intentionManagerSetup.Returns(true);
-        await sut.Invoking(u => u.Execute(command, CancellationToken.None)).Should()
+        await sut.Invoking(u => u.Handle(command, CancellationToken.None)).Should()
             .ThrowAsync<CategoryNotFoundException>();
         getCategoryStorage.Verify(g=>g.CategoryExists(categoryId,It.IsAny<CancellationToken>()));
     }

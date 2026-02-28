@@ -10,22 +10,22 @@ using GlazySkinBackend.Models.Requests.ForGet;
 using GlazySkinBackend.Models.Requests.ForPost;
 using GlazySkinBackend.Models.Requests.ForUpdate;
 using GlazySkinBackend.Models.Responses.ForGet;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GlazySkinBackend.Controllers;
 
 [ApiController]
 [Route("users")]
-public class UserController(IMapper _mapper):ControllerBase
+public class UserController(IMapper _mapper, ISender _sender):ControllerBase
 {
     [HttpPost("signon")]
     public async Task<IActionResult> SignOn(
         [FromBody] UserSignOnRequest userSignOn,
-        [FromServices] ISignOnUseCase signOnUseCase,
         CancellationToken cancellationToken)
     {
         var command = _mapper.Map<SignOnCommand>(userSignOn); 
-        var result = await signOnUseCase.Execute(command, cancellationToken);
+        var result = await _sender.Send(command, cancellationToken);
         if (result)
             return Ok(result);
         else
@@ -35,12 +35,11 @@ public class UserController(IMapper _mapper):ControllerBase
     [HttpPost("signin")]
     public async Task<IActionResult> SignIn(
         [FromBody] SignInRequest signInRequest,
-        [FromServices] ISignInUseCase signInUseCase,
         [FromServices] IAuthTokenStorage authTokenStorage,
         CancellationToken cancellationToken)
     {
         var command = new SignInCommand(signInRequest.Login, signInRequest.Password);
-        var (identity, token) = await signInUseCase.Execute(command,cancellationToken); 
+        var (identity, token) = await _sender.Send(command,cancellationToken); 
         authTokenStorage.Store(HttpContext, token);
         return Ok(identity); //TODO should return api identity
     }
@@ -48,22 +47,20 @@ public class UserController(IMapper _mapper):ControllerBase
     [HttpGet("{userId:guid}")]
     public async Task<IActionResult> GetUser(
         Guid userid,
-        [FromServices] IGetUserUseCase getUser,
         CancellationToken cancellationToken)
     {
-        var command = new GetUserCommand(userid);
-        var user = await getUser.Execute(command, cancellationToken); 
+        var command = new GetUserQuery(userid);
+        var user = await _sender.Send(command, cancellationToken); 
         return Ok(user); 
     }
 
     [HttpGet]
     public async Task<IActionResult> GetUsers(
         [FromQuery] GetUsersRequest getUsersRequest,
-        [FromServices] IGetUsersUseCase getUsersUseCase,
         CancellationToken cancellationToken)
     {
         var query = new GetUsersQuery(getUsersRequest.Skip, getUsersRequest.Take);
-        var usersDto = await getUsersUseCase.Execute(query, cancellationToken);
+        var usersDto = await _sender.Send(query, cancellationToken);
         return Ok(_mapper.Map<GetUserRequest>(usersDto)); 
     }
 
@@ -71,23 +68,21 @@ public class UserController(IMapper _mapper):ControllerBase
     public async Task<IActionResult> UpdateUser(
         Guid userId,
         [FromBody] UpdateUserRequest updateUserRequest,
-        [FromServices] IUpdateUserUseCase updateUser,
         CancellationToken cancellationToken)
     {
         var command = new UpdateUserCommand(userId, updateUserRequest.FirstName, updateUserRequest.SecondName,
             updateUserRequest.Email, updateUserRequest.Address, updateUserRequest.PhoneNumber, updateUserRequest.Age);
-        var userDto = await updateUser.Execute(command, cancellationToken); 
+        var userDto = await _sender.Send(command, cancellationToken); 
         return Ok(_mapper.Map<GetUserResponse>(userDto)); 
     }
 
     [HttpDelete("{userId:guid}")]
     public async Task<IActionResult> DeleteUser(
         Guid userId,
-        [FromServices] IDeleteUserUseCase deleteUserUseCase,
         CancellationToken cancellationToken)
     {
         var command = new DeleteUserCommand(userId);
-        await deleteUserUseCase.Execute(command, cancellationToken);
+        await _sender.Send(command, cancellationToken);
         return NoContent(); 
     }
     

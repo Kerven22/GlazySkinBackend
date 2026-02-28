@@ -8,22 +8,22 @@ using GlazySkin.Domain.UseCases.ProductUseCases.Models;
 using GlazySkinBackend.Models.Requests.ForPost;
 using GlazySkinBackend.Models.Requests.ForUpdate;
 using GlazySkinBackend.Models.Responses.ForGet;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GlazySkinBackend.Controllers;
 
 [ApiController]
 [Route("categories/{categoryId:guid}/products")]
-public class ProductController(IMapper _mapper):ControllerBase
+public class ProductController(IMapper _mapper, ISender _send):ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> GetProducts(
-    [FromServices] IGetProductsUseCase getProductsUseCase,
         Guid categoryId, 
         CancellationToken cancellationToken)
     {
         var query = new GetProductsQuery(categoryId);
-        var productsDto = await getProductsUseCase.Execute(query, cancellationToken);
+        var productsDto = await _send.Send(query, cancellationToken);
         var result = _mapper.Map<IEnumerable<GetProductResponse>>(productsDto);
         return Ok(result); 
     }
@@ -32,11 +32,10 @@ public class ProductController(IMapper _mapper):ControllerBase
     public async Task<IActionResult> GetProduct(
         Guid categoryId,
         Guid productId,
-        [FromServices] IGetProductUseCase getProductUseCase,
         CancellationToken cancellationToken)
     {
         var query = new GetProductQuery(categoryId, productId);
-        var productDto = await getProductUseCase.Execute(query, cancellationToken);
+        var productDto = await _send.Send(query, cancellationToken);
         var response = _mapper.Map<GetProductResponse>(productDto);
         return Ok(response);
     }
@@ -45,11 +44,10 @@ public class ProductController(IMapper _mapper):ControllerBase
     public async Task<IActionResult> CreateProduct(
         Guid categoryId,
         [FromBody] CreateProductRequest productRequest,
-        [FromServices] ICreateProductUseCase createProduct,
         CancellationToken cancellationToken)
     {
         var command = new CreateProductCommand(categoryId, productRequest.Title, productRequest.Price);
-        var productDto = await createProduct.Execute(command, cancellationToken); 
+        var productDto = await _send.Send(command, cancellationToken); 
         var response = _mapper.Map<GetProductResponse>(productDto);
         return CreatedAtRoute(
             routeName: nameof(GetProduct),
@@ -61,13 +59,12 @@ public class ProductController(IMapper _mapper):ControllerBase
     public async Task<IActionResult> UpdateProduct(
         Guid categoryId,
         Guid productId,
-        [FromServices] IUpdateProductUseCase updateProduct,
         [FromBody] UpdateProductRequest updateProductRequest,
         CancellationToken cancellationToken)
     {
         var command = new UpdateProductCommand(categoryId, productId, updateProductRequest.Title,
             updateProductRequest.Price);
-        var productDto = await updateProduct.Execute(command, cancellationToken);
+        var productDto = await _send.Send(command, cancellationToken);
         return Ok(_mapper.Map<GetProductResponse>(productDto)); 
     }
 
@@ -75,11 +72,10 @@ public class ProductController(IMapper _mapper):ControllerBase
     public async Task<IActionResult> DeleteProduct(
         Guid categoryId,
         Guid productId,
-        [FromServices] IDeleteProductUseCase deleteProduct,
         CancellationToken cancellationToken)
     {
         var command = new DeleteProductCommand(categoryId, productId);
-        await deleteProduct.Execute(command, cancellationToken);
+        await _send.Send(command, cancellationToken);
         return NoContent(); 
     }
     

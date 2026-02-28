@@ -44,7 +44,7 @@ public class CreateProductUseCaseShould
         
         var command = new CreateProductCommand(categoryId, title, price);
 
-        await sut.Invoking(s => s.Execute(command, CancellationToken.None))
+        await sut.Invoking(s => s.Handle(command, CancellationToken.None))
             .Should().ThrowAsync<IntentionManagerException>(); 
         
         intentionManager.Verify(m=>m.IsAllowed(ProductIntention.Create));
@@ -58,7 +58,7 @@ public class CreateProductUseCaseShould
         categoryExist.ReturnsAsync(false);
 
         var categoryId = Guid.Parse("e2696844-3c74-4a0b-8468-19d910e9a6ed");
-        var actual = sut.Invoking(cp => cp.Execute(new CreateProductCommand(categoryId,"Anti-Age", 23.4m), CancellationToken.None));
+        var actual = sut.Invoking(cp => cp.Handle(new CreateProductCommand(categoryId,"Anti-Age", 23.4m), CancellationToken.None));
         actual.Should().ThrowAsync<CategoryNotFoundException>(); 
     }
 
@@ -73,6 +73,6 @@ public class CreateProductUseCaseShould
         stroageSetup.ReturnsAsync(productDto);
 
         var actual = sut.Invoking(cp =>
-            cp.Execute(productCommand, CancellationToken.None));
+            cp.Handle(productCommand, CancellationToken.None));
     }
 }

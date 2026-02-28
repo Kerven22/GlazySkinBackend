@@ -50,7 +50,7 @@ public class UpdateProductUseCaseShould
 
         intentionMangagerSetup.Returns(false);
 
-        await sut.Invoking(u => u.Execute(command, CancellationToken.None)).Should()
+        await sut.Invoking(u => u.Handle(command, CancellationToken.None)).Should()
             .ThrowAsync<IntentionManagerException>();
         intentionManager.Verify(m=>m.IsAllowed(ProductIntention.Update));
     }

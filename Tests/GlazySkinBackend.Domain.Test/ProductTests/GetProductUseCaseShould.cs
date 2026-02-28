@@ -44,7 +44,7 @@ public class GetProductUseCaseShould
         
         intentionMangerSetup.Returns(false);
 
-        await sut.Invoking(s => s.Execute(query, CancellationToken.None))
+        await sut.Invoking(s => s.Handle(query, CancellationToken.None))
             .Should().ThrowAsync<IntentionManagerException>(); 
         
         intentionManager.Verify(m=>m.IsAllowed(ProductIntention.Get));
@@ -58,7 +58,7 @@ public class GetProductUseCaseShould
 
         intentionMangerSetup.Returns(true);
         categoryStorageSetup.ReturnsAsync(false);
-        await sut.Invoking(p => p.Execute(new GetProductQuery(categoryId, productId), CancellationToken.None))
+        await sut.Invoking(p => p.Handle(new GetProductQuery(categoryId, productId), CancellationToken.None))
             .Should().ThrowAsync<CategoryNotFoundException>(); 
     }
 
@@ -69,7 +69,7 @@ public class GetProductUseCaseShould
         var productId = Guid.Parse("405cc4c5-30d5-462d-935b-64a0dbce8491");
         categoryStorageSetup.ReturnsAsync(true);
         productStorageSetup.ReturnsAsync((ProductDto)null);
-        await sut.Invoking(p => p.Execute(new GetProductQuery(categoryId, productId), CancellationToken.None))
+        await sut.Invoking(p => p.Handle(new GetProductQuery(categoryId, productId), CancellationToken.None))
             .Should().ThrowAsync<ProductNotFoundException>();
     }
 }

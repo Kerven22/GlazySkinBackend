@@ -3,7 +3,7 @@ using GlazySkin.Domain.UseCases.Exceptions;
 
 namespace GlazySkin.Domain.UseCases.User.GetUser;
 
-public class GetUserCommandValidator:AbstractValidator<GetUserCommand>
+public class GetUserCommandValidator:AbstractValidator<GetUserQuery>
 {
     public GetUserCommandValidator()
     {

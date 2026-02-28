@@ -5,10 +5,11 @@ using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Category.Product;
 using GlazySkinBackend.Domain.Models;
 using GlazySkin.Domain.UseCases.Exceptions;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Product.GetProduct;
 
-public class GetProductUseCase:IGetProductUseCase
+public class GetProductUseCase:IRequestHandler<GetProductQuery,ProductDto>
 {
     private readonly IValidator<GetProductQuery> _validator;
     private readonly IIntentionManager _intentionManager; 
@@ -27,7 +28,7 @@ public class GetProductUseCase:IGetProductUseCase
         _getProductStorage = getProductStorage;
     }
     
-    public async Task<ProductDto> Execute(GetProductQuery query, CancellationToken cancellationToken)
+    public async Task<ProductDto> Handle(GetProductQuery query, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(query, cancellationToken);
 

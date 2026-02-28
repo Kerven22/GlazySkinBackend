@@ -25,7 +25,7 @@ builder.Services.AddAutoMapper(config => config.AddMaps(Assembly.GetAssembly(typ
 
 builder.Services.AddDomainServices();
 builder.Services.AddStorageServices(builder.Configuration.GetConnectionString("Default")!);
-builder.Services.AddApiMetrics();
+builder.Services.AddApiMetrics(builder.Configuration);
 
 var app = builder.Build();
 app.UseSwagger();

@@ -1,14 +1,17 @@
 using FluentValidation;
 using GlazySkin.Domain.Authorization;
+using GlazySkin.Domain.Monitoring;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkinBackend.Domain.Models;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Category.CreateCategory;
 
-internal class CreateCategoryUseCase:ICreateCategoryUseCase
+internal class CreateCategoryUseCase:IRequestHandler<CreateCategoryCommand, CategoryDto>
 {
     private readonly IValidator<CreateCategoryCommand> _validator;
-    private readonly IIntentionManager _intentionManager; 
+    private readonly IIntentionManager _intentionManager;
+    private readonly DomainMetrics _metrics;
     private readonly ICreateCategoryStorage _storage;
 
     public CreateCategoryUseCase(
@@ -20,14 +23,12 @@ internal class CreateCategoryUseCase:ICreateCategoryUseCase
         _intentionManager = intentionManager;
         _storage = storage;
     }
-    public async Task<CategoryDto> Execute(CreateCategoryCommand categoryCommand, CancellationToken cancellationToken)
+    public async Task<CategoryDto> Handle(CreateCategoryCommand categoryCommand, CancellationToken cancellationToken)
     {
-        await _validator.ValidateAndThrowAsync(categoryCommand, cancellationToken);
+             await _validator.ValidateAndThrowAsync(categoryCommand, cancellationToken);
 
-        _intentionManager.ThrowIfForbidden(CategoryIntention.Create);
+            _intentionManager.ThrowIfForbidden(CategoryIntention.Create);
         
-        var category = await _storage.CreateCategory(categoryCommand.Name, cancellationToken);
-
-        return category; 
+            return await _storage.CreateCategory(categoryCommand.Name, cancellationToken);
     }
 }

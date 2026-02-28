@@ -1,5 +1,6 @@
 using FluentValidation;
 using GlazySkin.Domain.Authentication;
+using MediatR;
 using Microsoft.Extensions.Options;
 
 namespace GlazySkin.Domain.UseCases.User.SignIn;
@@ -9,9 +10,9 @@ internal class SignInUseCase(
     IPasswordManager _passwordManager,
     ISymmetricEncryptor _encryptor,
     IOptions<AuthenticationConfiguration> _options,
-    ISignInStorage _signInStorage):ISignInUseCase
+    ISignInStorage _signInStorage):IRequestHandler<SignInCommand, (IIdentity, string)>
 {
-    public async Task<(IIdentity identity, string token)> Execute(SignInCommand command, CancellationToken cancellationToken)
+    public async Task<(IIdentity, string)> Handle(SignInCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAsync(command, cancellationToken);
         

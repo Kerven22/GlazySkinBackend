@@ -2,6 +2,7 @@
 using FluentValidation;
 using FluentValidation.Results;
 using GlazySkin.Domain.Authorization;
+using GlazySkin.Domain.Monitoring;
 using GlazySkin.Domain.UseCases.Category;
 using GlazySkin.Domain.UseCases.Category.CreateCategory;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
@@ -38,7 +39,7 @@ public class CreateCategoryUseCaseShould
         var command = new CreateCategoryCommand("Anti_Test");
         intentionManagerSetup.Returns(false);
 
-        await sut.Invoking(c => c.Execute(command, CancellationToken.None)).Should()
+        await sut.Invoking(c => c.Handle(command, CancellationToken.None)).Should()
             .ThrowAsync<IntentionManagerException>();
         intentionManager.Verify(i=>i.IsAllowed(CategoryIntention.Create));
     }

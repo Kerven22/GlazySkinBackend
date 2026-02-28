@@ -3,10 +3,11 @@ using GlazySkin.Domain.Authorization;
 using GlazySkin.Domain.UseCases.Category;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Category.Product;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Product.DeleteProduct;
 
-internal class DeleteProductUseCase:IDeleteProductUseCase
+internal class DeleteProductUseCase:IRequestHandler<DeleteProductCommand>
 {
     private readonly IValidator<DeleteProductCommand> _validator;
     private readonly IIntentionManager _intentionManager;
@@ -25,7 +26,7 @@ internal class DeleteProductUseCase:IDeleteProductUseCase
         _storage = storage;
 
     }
-    public async Task Execute(DeleteProductCommand command, CancellationToken cancellationToken)
+    public async Task Handle (DeleteProductCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
 

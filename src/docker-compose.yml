@@ -1,0 +1,75 @@
+version: '3,9'
+volumes:
+  prom:
+  auth-grafana:
+
+
+services:
+  
+  prometheus:
+    container_name: 'auth_prom'
+    image: 'prom/prometheus'
+    ports:
+      - '9090:9090'
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prom:/prometheus
+  
+  
+  grafana:
+    container_name: 'auth_grafana'
+    image: 'grafana/grafana'
+    restart: unless-stopped
+    volumes:
+      - auth-grafana:/var/lib/grafana
+    ports:
+      - '3000:3000'
+    depends_on:
+      - prometheus
+
+  zookeeper:
+   image: confluentinc/cp-zookeeper:7.6.0
+   container_name: zookeeper
+   environment:
+     ZOOKEEPER_CLIENT_PORT: 2181
+  
+  kafka-broker:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: kafka
+    ports:
+      - '9092:9092'
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_OFFSET_TOPIC_REPLICATION_FACTORY: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+    depends_on:
+      - zookeeper
+      
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    ports:
+      - '8082:8080'
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local-docker
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+    depends_on:
+      - kafka-broker
+        
+  jaeger:
+    container_name: "jaeger"
+    image: jaegertracing/all-in-one:1.6.0
+    environment:
+      COLLECTOR_ZIPKIN_HTTP_PORT: 9411
+    ports:
+      - '5775:5775/udp'
+      - '6831:6831/udp'
+      - '6832:6832/udp'
+      - '5778:5778'
+      - '16686:16686'
+      - '14268:14268'
+      - '9411:9411'

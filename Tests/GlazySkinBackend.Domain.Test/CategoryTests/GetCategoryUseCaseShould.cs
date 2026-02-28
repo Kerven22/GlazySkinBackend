@@ -2,6 +2,7 @@ using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
 using GlazySkin.Domain.Authorization;
+using GlazySkin.Domain.Monitoring;
 using GlazySkin.Domain.UseCases.Category;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Exceptions;
@@ -38,7 +39,7 @@ public class GetCategoryUseCaseShould
         
         intentionManagerSetup.Returns(false);
         
-         await sut.Invoking(c => c.Execute(command, CancellationToken.None))
+         await sut.Invoking(c => c.Handle(command, CancellationToken.None))
             .Should().ThrowAsync<IntentionManagerException>();
     }
     
@@ -49,7 +50,7 @@ public class GetCategoryUseCaseShould
         
         intentionManagerSetup.Returns(true);
         
-        await sut.Invoking(c => c.Execute( command, CancellationToken.None))
+        await sut.Invoking(c => c.Handle( command, CancellationToken.None))
             .Should().ThrowAsync<CategoryNotFoundException>(); 
     }
 }

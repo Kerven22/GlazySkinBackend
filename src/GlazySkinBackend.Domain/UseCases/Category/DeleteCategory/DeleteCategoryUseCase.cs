@@ -1,10 +1,12 @@
 using FluentValidation;
 using GlazySkin.Domain.Authorization;
+using GlazySkin.Domain.Monitoring;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Category.DeleteCategory;
 
-internal class DeleteCategoryUseCase:IDeleteCategoryUseCase
+internal class DeleteCategoryUseCase:IRequestHandler<DeleteCategoryCommand>
 {
     private readonly IValidator<DeleteCategoryCommand> _validator;
     private readonly IIntentionManager _intentionManager;
@@ -23,7 +25,7 @@ internal class DeleteCategoryUseCase:IDeleteCategoryUseCase
         _storage = storage; 
     }
     
-    public async Task Execute(DeleteCategoryCommand command, CancellationToken cancellationToken)
+    public async Task Handle(DeleteCategoryCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
 

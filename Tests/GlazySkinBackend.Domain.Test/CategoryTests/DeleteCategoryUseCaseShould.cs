@@ -37,7 +37,7 @@ public class DeleteCategoryUseCaseShould
 
         intentionManagerSetup.Returns(false);
         
-        await sut.Invoking(s => s.Execute(command, CancellationToken.None))
+        await sut.Invoking(s => s.Handle(command, CancellationToken.None))
             .Should().ThrowAsync<IntentionManagerException>();
     }
 }

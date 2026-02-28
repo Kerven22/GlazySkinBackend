@@ -1,3 +1,17 @@
+using GlazySkin.Domain.Monitoring;
+using MediatR;
+
 namespace GlazySkin.Domain.UseCases.Order.DeleteOreder;
 
-public record DeleteOrderCommand(Guid OrderId); 
+public record DeleteOrderCommand(Guid OrderId):IRequest<bool>, IMonitoredRequest
+{
+    public void MonitorSuccess(DomainMetrics metrics)
+    {
+        metrics.IncrementCounter(this.GetType().Name, 1, DomainMetrics.ResutlTags(true));
+    }
+
+    public void MonitorFailure(DomainMetrics metrics)
+    {
+        metrics.IncrementCounter(this.GetType().Name, 1, DomainMetrics.ResutlTags(false));
+    }
+}

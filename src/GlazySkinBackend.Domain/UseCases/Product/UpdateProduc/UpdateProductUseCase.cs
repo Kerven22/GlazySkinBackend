@@ -3,10 +3,11 @@ using GlazySkin.Domain.Authorization;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Category.Product;
 using GlazySkinBackend.Domain.Models;
+using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Product.UpdateProduc;
 
-internal class UpdateProductUseCase:IUpdateProductUseCase
+internal class UpdateProductUseCase:IRequestHandler<UpdateProductCommand, ProductDto>
 {
     private readonly IValidator<UpdateProductCommand> _validator;
     private readonly IIntentionManager _intentionManager;
@@ -25,7 +26,7 @@ internal class UpdateProductUseCase:IUpdateProductUseCase
         _storage = storage; 
     }
     
-    public async Task<ProductDto> Execute(UpdateProductCommand command, CancellationToken cancellationToken)
+    public async Task<ProductDto> Handle(UpdateProductCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
 
