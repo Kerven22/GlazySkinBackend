@@ -1,5 +1,6 @@
 using System.Reflection;
 using GlazySkinBackend.Domain.DependencyInjection;
+using GlazySkinBackend.Extentions;
 using GlazySkinBackend.Middleware;
 using GlazySkinBackend.Monitoring;
 using GlazySkinBackend.Storage.DependencyInjection;
@@ -17,7 +18,7 @@ builder.Services.AddLogging(b => b.AddSerilog(new LoggerConfiguration()
         .WriteTo.Console())
     .CreateLogger()));
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddNewtonsoftJson();
 builder.Services.AddEndpointsApiExplorer();
 //builder.Services.CustomConfigureSwagger();
 builder.Services.AddSwaggerGen();
@@ -26,6 +27,7 @@ builder.Services.AddAutoMapper(config => config.AddMaps(Assembly.GetAssembly(typ
 builder.Services.AddDomainServices();
 builder.Services.AddStorageServices(builder.Configuration.GetConnectionString("Default")!);
 builder.Services.AddApiMetrics(builder.Configuration);
+builder.Services.AddOriginExtentions();
 
 var app = builder.Build();
 app.UseSwagger();
@@ -33,6 +35,7 @@ app.UseSwaggerUI();
 app.MapControllers();
 app.MapPrometheusScrapingEndpoint();
 app.UseMiddleware<ErrorHandleMiddleware>();
+app.UseCors("myPolicy"); 
 
 app.Run();
 

@@ -11,6 +11,7 @@
       <PackageReference Include="FluentValidation" Version="12.0.0" />
       <PackageReference Include="MediatR" Version="12.2.0" />
       <PackageReference Include="MediatR.Contracts" Version="2.0.1" />
+      <PackageReference Include="Microsoft.AspNetCore.JsonPatch" Version="9.0.0" />
       <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
       <PackageReference Include="Microsoft.Extensions.Options" Version="9.0.0" />
       <PackageReference Include="OpenTelemetry.Api" Version="1.14.0" />
@@ -20,7 +21,6 @@
     <ItemGroup>
       <Folder Include="UseCases\Cart\AddProductsToCart\" />
       <Folder Include="UseCases\Cart\DeleteProductFromCart\" />
-      <Folder Include="UseCases\Category\UpdateCategoryPartially\" />
       <Folder Include="UseCases\Order\UpdatePartiallyOrder\" />
       <Folder Include="UseCases\Product\UpdatePartiallyProduct\" />
       <Folder Include="UseCases\User\UpdateUserPartially\" />

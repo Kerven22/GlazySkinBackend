@@ -3,9 +3,12 @@ using GlazySkin.Domain.UseCases.Category.DeleteCategory;
 using GlazySkin.Domain.UseCases.Category.GetCategories;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Category.UpdateCategory;
+using GlazySkin.Domain.UseCases.Category.UpdateCategoryPartially;
+using GlazySkinBackend.Domain.Models;
 using GlazySkinBackend.Models.Requests.ForPost;
 using GlazySkinBackend.Models.Requests.ForUpdate;
 using MediatR;
+using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GlazySkinBackend.Controllers
@@ -32,7 +35,7 @@ namespace GlazySkinBackend.Controllers
             return Ok(category); 
         }
 
-        [HttpPost]
+        [HttpPost]  //This endpoint only for admin
         public async Task<IActionResult> CreateCategory(
             [FromBody]CreateCategoryRequest request,
             CancellationToken cancellationToken)
@@ -46,7 +49,7 @@ namespace GlazySkinBackend.Controllers
         }
 
         
-        [HttpPut("{categoryId:guid}")]
+        [HttpPut("{categoryId:guid}")]  //This endpoint only for admin
         public async Task<IActionResult> UpdateCategory(
             Guid categoryId,
             [FromBody] UpdateCategoryRequest updateCategoryRequest,
@@ -58,7 +61,7 @@ namespace GlazySkinBackend.Controllers
             return Ok(result); 
         }
 
-        [HttpDelete("{categoryId:guid}")]
+        [HttpDelete("{categoryId:guid}")]   //This endpoint only for admin
         public async Task<IActionResult> DeleteCategory(
             Guid categoryId,
             CancellationToken cancellationToken)
@@ -68,10 +71,19 @@ namespace GlazySkinBackend.Controllers
             return NoContent(); 
         }
         
-        [HttpPatch]
-        public async Task<IActionResult> UpadatePartiallyCategory()
+        [HttpPatch("{categoryId:guid}")]  //This endpoint only for admin
+        public async Task<IActionResult> UpadatePartiallyCategory(
+            Guid categoryId, 
+            [FromBody] JsonPatchDocument<CategoryDto> updateCategoryPartially, 
+            [FromServices] IUpdateCategoryPartiallyUseCase updateCategoryPartiallyUseCase,
+            CancellationToken cancellationToken)
         {
-            return Ok(); 
+            if (updateCategoryPartially == null)
+            {
+                return NoContent(); 
+            }
+            var resutl = await updateCategoryPartiallyUseCase.Execute(categoryId, updateCategoryPartially, cancellationToken); 
+            return Ok(resutl); 
         }
         
     }

@@ -19,12 +19,19 @@ namespace GlazySkinBackend.Controllers;
 [Route("orders")]
 public class OrderController(IMapper _mapper, ISender _send):ControllerBase
 {
-    [HttpGet]
+    [HttpGet]  //This endpoint only for admin
     public async Task<IActionResult> GetOrders(
         CancellationToken cancellationToken)
     {
         var orders = await _send.Send(cancellationToken);
         return Ok(_mapper.Map<IEnumerable<GetOrderResponse>>(orders));
+    }
+
+
+    [HttpGet("{userId:guid}")]
+    public async Task<IActionResult> GetOrdersForUser()
+    {
+        return Ok(); 
     }
 
     [HttpGet("{orderId:guid}")]

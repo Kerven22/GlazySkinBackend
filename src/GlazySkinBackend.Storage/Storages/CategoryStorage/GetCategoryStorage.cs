@@ -14,7 +14,7 @@ internal class GetCategoryStorage:IGetCategoryStorage, IGetCategoryForDelete
     {
         _dbContext = dbContext;
     }
-    public Task<CategoryDto> GetGategory(Guid Id, CancellationToken cancellationToken)
+    public Task<CategoryDto> GetCategory(Guid Id, CancellationToken cancellationToken)
     {
         var categoryDto = _dbContext.Categories
             .Where(c=>Id.Equals(c.CategoryId))

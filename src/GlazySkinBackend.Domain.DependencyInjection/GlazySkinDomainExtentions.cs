@@ -6,6 +6,7 @@ using GlazySkin.Domain.UseCases;
 using GlazySkin.Domain.UseCases.Category;
 using GlazySkin.Domain.UseCases.Category.Order;
 using GlazySkin.Domain.UseCases.Category.Product;
+using GlazySkin.Domain.UseCases.Category.UpdateCategoryPartially;
 using GlazySkin.Domain.UseCases.Order.GetOrders;
 using GlazySkin.Domain.UseCases.User;
 using GlazySkinBackend.Domain.Models;
@@ -26,7 +27,8 @@ public static class GlazySkinDomainExtentions
             .RegisterServicesFromAssemblyContaining<CategoryDto>());
 
         services
-            .AddScoped<IGetOrdersUseCase, GetOrdersUseCase>();
+            .AddScoped<IGetOrdersUseCase, GetOrdersUseCase>()
+            .AddScoped<IUpdateCategoryPartiallyUseCase, UpdateCategoryPatiallyUseCase>();
 
         services
             .AddScoped<IIntentionManager, IntentionManager>()

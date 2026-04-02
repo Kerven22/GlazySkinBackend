@@ -34,6 +34,6 @@ internal class GetCategoryUseCase:IRequestHandler<GetCategoryCommand, CategoryDt
             if (!categoryDto)
                 throw new CategoryNotFoundException(command.CategoryId); 
             
-            return await _getCategoryStorage.GetGategory(command.CategoryId, cancellationToken);
+            return await _getCategoryStorage.GetCategory(command.CategoryId, cancellationToken);
     }
 }

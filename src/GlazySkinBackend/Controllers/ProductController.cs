@@ -40,7 +40,7 @@ public class ProductController(IMapper _mapper, ISender _send):ControllerBase
         return Ok(response);
     }
 
-    [HttpPost]
+    [HttpPost]   //This endpoint only for admin
     public async Task<IActionResult> CreateProduct(
         Guid categoryId,
         [FromBody] CreateProductRequest productRequest,
@@ -55,7 +55,7 @@ public class ProductController(IMapper _mapper, ISender _send):ControllerBase
             value: response);
     }
 
-    [HttpPut("{productId:guid}")]
+    [HttpPut("{productId:guid}")] //This endpoint only for admin
     public async Task<IActionResult> UpdateProduct(
         Guid categoryId,
         Guid productId,
@@ -68,7 +68,7 @@ public class ProductController(IMapper _mapper, ISender _send):ControllerBase
         return Ok(_mapper.Map<GetProductResponse>(productDto)); 
     }
 
-    [HttpDelete("{productId:guid}")]
+    [HttpDelete("{productId:guid}")]  //This endpoint only for admin
     public async Task<IActionResult> DeleteProduct(
         Guid categoryId,
         Guid productId,
@@ -79,7 +79,7 @@ public class ProductController(IMapper _mapper, ISender _send):ControllerBase
         return NoContent(); 
     }
     
-    [HttpPatch]
+    [HttpPatch]   //This endpoint only for admin
     public async Task<IActionResult> UpdatePartiallyProduct()
     {
         return Ok(); 

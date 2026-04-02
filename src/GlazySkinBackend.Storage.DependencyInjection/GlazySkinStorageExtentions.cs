@@ -5,6 +5,7 @@ using GlazySkin.Domain.UseCases.Category.CreateCategory;
 using GlazySkin.Domain.UseCases.Category.DeleteCategory;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Category.UpdateCategory;
+using GlazySkin.Domain.UseCases.Category.UpdateCategoryPartially;
 using GlazySkin.Domain.UseCases.Order;
 using GlazySkin.Domain.UseCases.Order.CreateOrder;
 using GlazySkin.Domain.UseCases.Order.DeleteOreder;
@@ -65,7 +66,8 @@ public static class GlazySkinStorageExtentions
             .AddScoped<IDeleteCategoryStorage, DeleteCategoryStorage>()
             .AddScoped<IDeleteOrderStorage, DeleteOrderStorage>()
             .AddScoped<IDeleteProductStorage, DeleteProductStorage>()
-            .AddScoped<IDeleteUserStorage, DeleteUserStorage>();
+            .AddScoped<IDeleteUserStorage, DeleteUserStorage>()
+            .AddScoped<IUpdateCategoryPartiallyStorage, UpdatePartiallyCategoryStorage>();
         
         service
             .AddScoped<IMomentProvider, MomentProvider>()

@@ -44,7 +44,7 @@ public class UserController(IMapper _mapper, ISender _sender):ControllerBase
         return Ok(identity); //TODO should return api identity
     }
 
-    [HttpGet("{userId:guid}")]
+    [HttpGet("{userId:guid}")]  //This endpoint only for admin
     public async Task<IActionResult> GetUser(
         Guid userid,
         CancellationToken cancellationToken)
@@ -54,7 +54,7 @@ public class UserController(IMapper _mapper, ISender _sender):ControllerBase
         return Ok(user); 
     }
 
-    [HttpGet]
+    [HttpGet]  //This endpoint only for admin
     public async Task<IActionResult> GetUsers(
         [FromQuery] GetUsersRequest getUsersRequest,
         CancellationToken cancellationToken)
@@ -64,7 +64,7 @@ public class UserController(IMapper _mapper, ISender _sender):ControllerBase
         return Ok(_mapper.Map<GetUserRequest>(usersDto)); 
     }
 
-    [HttpPut("{userId:guid}")]
+    [HttpPut("{userId:guid}")]  
     public async Task<IActionResult> UpdateUser(
         Guid userId,
         [FromBody] UpdateUserRequest updateUserRequest,
@@ -76,7 +76,7 @@ public class UserController(IMapper _mapper, ISender _sender):ControllerBase
         return Ok(_mapper.Map<GetUserResponse>(userDto)); 
     }
 
-    [HttpDelete("{userId:guid}")]
+    [HttpDelete("{userId:guid}")]  
     public async Task<IActionResult> DeleteUser(
         Guid userId,
         CancellationToken cancellationToken)

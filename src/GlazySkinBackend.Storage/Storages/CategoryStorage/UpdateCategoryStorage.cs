@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GlazySkinBackend.Stroage.Storages.CategoryStorage;
 
-internal class UpdateCategoryStorage(
+public class UpdateCategoryStorage(
     GlazySkinDbContext _dbContext,
     IMapper _mapper):IUpdateCategoryStorage
 {

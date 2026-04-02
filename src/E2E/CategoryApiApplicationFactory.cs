@@ -14,7 +14,7 @@ public class CategoryApiApplicationFactory:WebApplicationFactory<Program>, IAsyn
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string>
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string?, string>
         {
             ["ConnectionStrings:Default"] = _msSqlContainer.GetConnectionString(),
         }).Build();
@@ -30,11 +30,11 @@ public class CategoryApiApplicationFactory:WebApplicationFactory<Program>, IAsyn
         
         var dbContext = new GlazySkinDbContext(new DbContextOptionsBuilder<GlazySkinDbContext>()
             
-            .UseSqlServer(_msSqlContainer.GetConnectionString())
+            .UseSqlServer(_msSqlContainer.GetConnectionString(), b=>b.MigrationsAssembly(nameof(GlazySkinBackend)))
             .ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning))
             .Options);
 
-        await dbContext.Database.MigrateAsync(CancellationToken.None);
+        await dbContext.Database.MigrateAsync();
     }
     
 
