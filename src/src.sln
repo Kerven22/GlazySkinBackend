@@ -24,6 +24,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "E2E", "E2E\E2E.csproj", "{CF53D3BB-B2B2-4919-8EFC-B0F9641A8F40}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlazySkinBackend.Storage.Test", "..\Tests\GlazySkinBackend.Storage.Test\GlazySkinBackend.Storage.Test.csproj", "{BC21168A-4AFC-48E9-AD0F-D895E57DAFCC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -58,8 +60,14 @@ Global
 		{CF53D3BB-B2B2-4919-8EFC-B0F9641A8F40}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CF53D3BB-B2B2-4919-8EFC-B0F9641A8F40}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CF53D3BB-B2B2-4919-8EFC-B0F9641A8F40}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC21168A-4AFC-48E9-AD0F-D895E57DAFCC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC21168A-4AFC-48E9-AD0F-D895E57DAFCC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC21168A-4AFC-48E9-AD0F-D895E57DAFCC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC21168A-4AFC-48E9-AD0F-D895E57DAFCC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
 	EndGlobalSection
 EndGlobal
