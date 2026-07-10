@@ -10,7 +10,8 @@ public class CategoryEndpointsShould:IClassFixture<CategoryApiApplicationFactory
 
     public CategoryEndpointsShould(CategoryApiApplicationFactory factory)
     {
-        _factory = factory; 
+        _factory = factory;
+
     }
 
     [Fact]

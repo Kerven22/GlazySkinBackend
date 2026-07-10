@@ -32,7 +32,8 @@ public static class GlazySkinDomainExtentions
 
         services
             .AddScoped<IIntentionManager, IntentionManager>()
-            .AddScoped<IIdentityProvider, IdentityProvider>(); 
+            .AddScoped<IIdentityProvider, IdentityProvider>()
+            .AddScoped<IIdentitySetter, IdentityProvider>(); 
         
         
         services.AddScoped<IPasswordManager, PasswordManager>();
@@ -46,6 +47,8 @@ public static class GlazySkinDomainExtentions
         services.AddScoped<IIntentionResolver, ProductIntentionResolver>();
         services.AddScoped<IIntentionResolver, OrderIntentionResolver>();
         services.AddScoped<IIntentionResolver, UserIntentionResolver>();
+
+        services.AddScoped<IAuthenticationService, AuthenticationService>(); 
         
         return services; 
     }

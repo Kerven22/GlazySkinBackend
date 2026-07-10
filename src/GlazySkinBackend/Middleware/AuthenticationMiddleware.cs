@@ -16,13 +16,13 @@ public class AuthenticationMiddleware
         HttpContext context,
         IAuthTokenStorage tokenStorage,
         IIdentitySetter identitySetter,
-        IAuthenticationService authenticationService,
-        CancellationToken cancellationToken)
+        IAuthenticationService authenticationService)
     {
         var identity = tokenStorage.TryExtract(context, out var authToken)
-            ? await authenticationService.Authenticate(authToken, cancellationToken)
+            ? await authenticationService.Authenticate(authToken, context.RequestAborted)
             : User.Guest;
         
-        identitySetter.Current = identity; 
+        identitySetter.Current = identity;
+        await _next(context);
     }
 }

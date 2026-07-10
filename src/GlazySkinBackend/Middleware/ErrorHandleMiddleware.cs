@@ -30,10 +30,10 @@ public class ErrorHandleMiddleware
             switch (e)
             {
                 case IntentionManagerException intentionManagerException:
-                    problemDetails = problemDetailsFactory.CreateFrom(context, intentionManagerException);
+                    problemDetails = problemDetailsFactory.CreateCategory(context, intentionManagerException);
                     break;
                 case DomainException domainException:
-                    problemDetails = problemDetailsFactory.CreateFrom(context, domainException);
+                    problemDetails = problemDetailsFactory.CreateCategory(context, domainException);
                     _logger.LogError(e, "Domain exception accured");
                     break;
                 default:

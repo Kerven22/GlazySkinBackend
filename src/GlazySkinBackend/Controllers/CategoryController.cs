@@ -85,6 +85,5 @@ namespace GlazySkinBackend.Controllers
             var resutl = await updateCategoryPartiallyUseCase.Execute(categoryId, updateCategoryPartially, cancellationToken); 
             return Ok(resutl); 
         }
-        
     }
 }

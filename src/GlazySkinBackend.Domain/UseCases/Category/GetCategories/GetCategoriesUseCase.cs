@@ -20,7 +20,6 @@ internal class GetCategoriesUseCase:IRequestHandler<GetCategoriesQuery, IEnumera
     public async Task<IEnumerable<CategoryDto>> Handle(GetCategoriesQuery query, CancellationToken cancellationToken)
     {
             _intentionManager.IsAllowed(CategoryIntention.Get);
-            await Task.Delay(2000);
             return await _categoriesStorage.GetAllCategories(cancellationToken);
     }
 }

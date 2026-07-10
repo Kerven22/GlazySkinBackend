@@ -15,6 +15,7 @@ shutdown_timeout = 0
   token_obtained_at = 2025-12-12T17:44:20Z
   token_expires_at = 0001-01-01T00:00:00Z
   executor = "docker"
+  request_concurrency = 2
   [runners.cache]
     MaxUploadedArchiveSize = 0
     [runners.cache.s3]
@@ -23,7 +24,7 @@ shutdown_timeout = 0
   [runners.docker]
     tls_verify = false
     image = "mrc.microsoft.com/dotnet/sdk:8.0"
-    privileged = false
+    privileged = true
     disable_entrypoint_overwrite = false
     oom_kill_disable = false
     disable_cache = false

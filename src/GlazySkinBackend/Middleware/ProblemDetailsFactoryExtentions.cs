@@ -8,14 +8,14 @@ namespace GlazySkinBackend.Middleware;
 
 public static class ProblemDetailsFactoryExtentions
 {
-    public static ProblemDetails CreateFrom(this ProblemDetailsFactory problemDetailsFactory, HttpContext context,
+    public static ProblemDetails CreateCategory(this ProblemDetailsFactory problemDetailsFactory, HttpContext context,
         IntentionManagerException intentionManagerException)
     {
         return problemDetailsFactory.CreateProblemDetails(context, StatusCodes.Status403Forbidden, "Authorization Faild!",
             detail: intentionManagerException.Message); 
     }
 
-    public static ProblemDetails CreateFrom(this ProblemDetailsFactory problemDetailsFactory, HttpContext context,
+    public static ProblemDetails CreateCategory(this ProblemDetailsFactory problemDetailsFactory, HttpContext context,
         DomainException domainException)
     {
         var problemDetails = domainException switch
@@ -27,7 +27,7 @@ public static class ProblemDetailsFactoryExtentions
         return problemDetails;
     }
 
-    public static ProblemDetails CreateFrom(this ProblemDetailsFactory problemDetailsFactory, HttpContext context,
+    public static ProblemDetails CreateCategory(this ProblemDetailsFactory problemDetailsFactory, HttpContext context,
         ValidationException validationException)
     {
 

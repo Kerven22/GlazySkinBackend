@@ -1,4 +1,5 @@
 using System.Reflection;
+using GlazySkinBackend.Authentication;
 using GlazySkinBackend.Domain.DependencyInjection;
 using GlazySkinBackend.Extentions;
 using GlazySkinBackend.Middleware;
@@ -28,14 +29,21 @@ builder.Services.AddDomainServices();
 builder.Services.AddStorageServices(builder.Configuration.GetConnectionString("Default")!);
 builder.Services.AddApiMetrics(builder.Configuration);
 builder.Services.AddOriginExtentions();
+builder.Services.AddScoped<IAuthTokenStorage, AuthTokenStorage>(); 
 
 var app = builder.Build();
+app.UseMiddleware<ErrorHandleMiddleware>();
 app.UseSwagger();
 app.UseSwaggerUI();
-app.MapControllers();
+
 app.MapPrometheusScrapingEndpoint();
-app.UseMiddleware<ErrorHandleMiddleware>();
-app.UseCors("myPolicy"); 
+app.UseCors("myPolicy");
+
+//app.UseRouting(); 
+
+app.UseMiddleware<AuthenticationMiddleware>();
+
+app.MapControllers();
 
 app.Run();
 
