@@ -2,6 +2,7 @@ using AutoMapper;
 using GlazySkin.Domain.Models;
 using GlazySkin.Domain.UseCases.User.SignOn;
 using GlazySkinBackend.Domain.Models;
+using GlazySkinBackend.Models.Requests.ForGet;
 using GlazySkinBackend.Models.Requests.ForPost;
 using GlazySkinBackend.Models.Requests.ForUpdate;
 using GlazySkinBackend.Models.Responses.ForGet;
@@ -26,6 +27,6 @@ public class ApiProfile:Profile
             .ForMember(d => d.Price, s => s.MapFrom(p => p.Price))
             .ReverseMap();
 
-        CreateMap<UserDto, GetUserResponse>();
+        CreateMap<UserDto, GetUserResponse>().ReverseMap();
     }
 }

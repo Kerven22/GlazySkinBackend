@@ -39,7 +39,7 @@ app.UseSwaggerUI();
 app.MapPrometheusScrapingEndpoint();
 app.UseCors("myPolicy");
 
-//app.UseRouting(); 
+app.UseRouting(); 
 
 app.UseMiddleware<AuthenticationMiddleware>();
 

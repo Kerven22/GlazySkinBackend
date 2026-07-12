@@ -22,6 +22,8 @@ internal class IntentionManager:IIntentionManager
 
     public bool IsAllowed<TIntention, TObject>(TIntention intention, TObject target) where TIntention : struct
     {
-        throw new NotImplementedException();
+        var matchingResolver = _resolvers.OfType<IIntentionResolver<TIntention>>().FirstOrDefault();
+        
+        return matchingResolver?.IsAllowed(intention, _identityProvider.Current, target) ?? false; 
     }
 }

@@ -4,5 +4,5 @@ namespace GlazySkin.Domain.UseCases.User.GetUser;
 
 public interface IGetUserStorage
 {
-    Task<UserDto> Execute(Guid userId, CancellationToken cancellationToken); 
+    Task<UserDto> GetUser(Guid userId, CancellationToken cancellationToken); 
 }

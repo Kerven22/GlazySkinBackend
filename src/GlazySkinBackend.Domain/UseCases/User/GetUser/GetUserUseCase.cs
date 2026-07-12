@@ -19,6 +19,6 @@ internal class GetUserUseCase:IRequestHandler<GetUserQuery, UserDto>
     {
         await _validator.ValidateAndThrowAsync(query, cancellationToken);
 
-        return await _storage.Execute(query.userId, cancellationToken); 
+        return await _storage.GetUser(query.userId, cancellationToken); 
     }
 }

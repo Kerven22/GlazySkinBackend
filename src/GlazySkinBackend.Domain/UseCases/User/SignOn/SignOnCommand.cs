@@ -1,4 +1,6 @@
+
 using GlazySkin.Domain.Monitoring;
+using GlazySkinBackend.Domain.Models;
 using MediatR;
 
 namespace GlazySkin.Domain.UseCases.User.SignOn;
@@ -9,9 +11,9 @@ public record SignOnCommand(
     
     string FirstName,
     string SecondName,
-    string PhoneNumer,
+    string PhoneNumber,
     string Email,
-    int Age):IRequest<bool>, IMonitoredRequest
+    int Age):IRequest<UserDto>, IMonitoredRequest
 {
     public void MonitorSuccess(DomainMetrics metrics)
     {

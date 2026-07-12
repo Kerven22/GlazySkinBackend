@@ -17,7 +17,7 @@ internal class GetUserStorage:IGetUserStorage
         _mapper = mapper;
     }
     
-    public async Task<UserDto> Execute(Guid userId, CancellationToken cancellationToken)
+    public async Task<UserDto> GetUser(Guid userId, CancellationToken cancellationToken)
     {
         return  await _dbContext.Users
             .Where(u => u.UserId == userId)

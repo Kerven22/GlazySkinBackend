@@ -19,20 +19,17 @@ namespace GlazySkinBackend.Controllers;
 [Route("users")]
 public class UserController(IMapper _mapper, ISender _sender):ControllerBase
 {
-    [HttpPost("signon")]
+    [HttpPost("signOn")]
     public async Task<IActionResult> SignOn(
         [FromBody] UserSignOnRequest userSignOn,
         CancellationToken cancellationToken)
     {
         var command = _mapper.Map<SignOnCommand>(userSignOn); 
         var result = await _sender.Send(command, cancellationToken);
-        if (result)
-            return Ok(result);
-        else
-            return BadRequest(result);
+        return Ok(result); 
     }
 
-    [HttpPost("signin")]
+    [HttpPost("signIn")]
     public async Task<IActionResult> SignIn(
         [FromBody] SignInRequest signInRequest,
         [FromServices] IAuthTokenStorage authTokenStorage,
@@ -61,7 +58,7 @@ public class UserController(IMapper _mapper, ISender _sender):ControllerBase
     {
         var query = new GetUsersQuery(getUsersRequest.Skip, getUsersRequest.Take);
         var usersDto = await _sender.Send(query, cancellationToken);
-        return Ok(_mapper.Map<GetUserRequest>(usersDto)); 
+        return Ok(_mapper.Map<IEnumerable<GetUserResponse>>(usersDto)); 
     }
 
     [HttpPut("{userId:guid}")]  

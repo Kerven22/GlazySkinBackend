@@ -20,7 +20,7 @@ public class User
     public string? Address { get; set; }
     public DateTimeOffset RegistredAt { get; set; }
     
-    public Cart Cart { get; set; }
+    public Cart? Cart { get; set; }
     
     [InverseProperty(nameof(Session.User))]
     public ICollection<Session> Sessions { get; set; }

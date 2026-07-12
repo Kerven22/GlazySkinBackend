@@ -11,6 +11,7 @@ internal class UserConfiguration:IEntityTypeConfiguration<User>
         builder
             .HasOne(u => u.Cart)
             .WithOne(c => c.User)
-            .HasForeignKey<Cart>(c => c.UserId); 
+            .HasForeignKey<Cart>(c => c.UserId)
+            .OnDelete(DeleteBehavior.Cascade); 
     }
 }

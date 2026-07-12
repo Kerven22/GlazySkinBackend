@@ -27,15 +27,15 @@ public class OrderController(IMapper _mapper, ISender _send):ControllerBase
         return Ok(_mapper.Map<IEnumerable<GetOrderResponse>>(orders));
     }
 
-
     [HttpGet("{userId:guid}")]
     public async Task<IActionResult> GetOrdersForUser()
     {
-        return Ok(); 
+        return Ok("Orders for user"); 
     }
 
+
     [HttpGet("{orderId:guid}")]
-    public async Task<IActionResult> GetOrder(
+    public async Task<IActionResult> GetOrderForUser(
         Guid orderId,
         CancellationToken cancellationToken)
     {
@@ -44,7 +44,7 @@ public class OrderController(IMapper _mapper, ISender _send):ControllerBase
         return Ok(_mapper.Map<OrderDto>(order)); 
     }
 
-    [HttpPost]
+    [HttpPost("{userId:guid}")] //create order only authentication users
     public async Task<IActionResult> CreateOrder(
         [FromBody] CreateOrderRequest createOrderRequest,
         CancellationToken cancellationToken)
@@ -55,7 +55,7 @@ public class OrderController(IMapper _mapper, ISender _send):ControllerBase
         return Ok(_mapper.Map<GetOrderResponse>(productDto)); 
     }
 
-    [HttpPut("{orderId:guid}")]
+    [HttpPut("{orderId:guid}")] // update order only admin
     public async Task<IActionResult> UpdateOrder(
         Guid orderId, 
         [FromBody] UpdateOrderRequest updateOrderRequest,
@@ -67,7 +67,7 @@ public class OrderController(IMapper _mapper, ISender _send):ControllerBase
         return Ok(_mapper.Map<GetOrderResponse>(orderDto));
     }
 
-    [HttpDelete("{orderId:guid}")]
+    [HttpDelete("{orderId:guid}")]  // The user can delete the order after the admin approves it
     public async Task<IActionResult> DeleteOrder(
         Guid orderId,
         CancellationToken cancellationToken)
@@ -77,7 +77,7 @@ public class OrderController(IMapper _mapper, ISender _send):ControllerBase
         return NoContent();
     }
     
-    [HttpPatch]
+    [HttpPatch] // The authentication user can update 
     public async Task<IActionResult> UpdatePartiallyOrder()
     {
         return Ok(); 

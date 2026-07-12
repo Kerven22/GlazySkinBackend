@@ -12,6 +12,8 @@ public class GlazySkinDbContext:DbContext
     public DbSet<Cart> Carts { get; set; }
     public DbSet<User> Users { get; set; }
     
+    public DbSet<CartProduct> CartProducts { get; set; }
+    
     public DbSet<Order> Orders { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -20,7 +22,8 @@ public class GlazySkinDbContext:DbContext
         modelBuilder.ApplyConfiguration(new ProductConfiguration()); 
         modelBuilder.ApplyConfiguration(new UserConfiguration()); 
         modelBuilder.ApplyConfiguration(new CartConfiguration()); 
-        modelBuilder.ApplyConfiguration(new OrderConfiguration()); 
+        modelBuilder.ApplyConfiguration(new OrderConfiguration());
+        modelBuilder.ApplyConfiguration(new CartProductConfiguration()); 
         base.OnModelCreating(modelBuilder);
     }
 }

@@ -31,7 +31,6 @@ public static class OpenTelemetryServicesCollectionsExtentions
                 .AddSource("My.Activity")
                 .AddConsoleExporter()
                 .AddJaegerExporter(cfg=>cfg.Endpoint = new Uri(configuration.GetConnectionString("jeager")!)));
-        
-        return services;
+        return services; 
     }
 }

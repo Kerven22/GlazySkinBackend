@@ -18,6 +18,7 @@ namespace GlazySkinBackend.Controllers
     public class CategoryController(IMapper _mapper, ISender _sender):ControllerBase
     {
         [HttpGet]
+        [ProducesResponseType(typeof(IEnumerable<CategoryDto>), 200)]
         public async Task<IActionResult> GetCategories(
             CancellationToken cancellationToken)
         {
@@ -27,6 +28,7 @@ namespace GlazySkinBackend.Controllers
         }
 
         [HttpGet("{Id:guid}", Name = nameof(GetSingleCategory))]
+        [ProducesResponseType(typeof(CategoryDto), 200)]
         public async Task<IActionResult> GetSingleCategory(
             Guid Id, CancellationToken cancellationToken)
         {
@@ -40,8 +42,7 @@ namespace GlazySkinBackend.Controllers
             [FromBody]CreateCategoryRequest request,
             CancellationToken cancellationToken)
         {
-            var command = new CreateCategoryCommand(request.Title); 
-            var categoryDto = await _sender.Send(command, cancellationToken);
+            var categoryDto = await _sender.Send(new CreateCategoryCommand(request.Title), cancellationToken);
             return CreatedAtRoute(
                 routeName:nameof(GetSingleCategory),
                 routeValues:new{Id=categoryDto.Id},

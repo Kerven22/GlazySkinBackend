@@ -8,5 +8,5 @@ public interface IIdentity
 
 public static class IdentityExtention
 {
-     public static bool IsAuthenticate(this IIdentity identity) => identity.UserId != Guid.Empty;
+     public static bool  IsAuthenticate(this IIdentity identity) => identity.UserId != Guid.Empty;
 }

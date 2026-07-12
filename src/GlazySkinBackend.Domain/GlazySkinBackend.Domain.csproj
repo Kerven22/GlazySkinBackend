@@ -21,6 +21,7 @@
     <ItemGroup>
       <Folder Include="UseCases\Cart\AddProductsToCart\" />
       <Folder Include="UseCases\Cart\DeleteProductFromCart\" />
+      <Folder Include="UseCases\Cart\UpdateProductCount\" />
       <Folder Include="UseCases\Order\UpdatePartiallyOrder\" />
       <Folder Include="UseCases\Product\UpdatePartiallyProduct\" />
       <Folder Include="UseCases\User\UpdateUserPartially\" />
