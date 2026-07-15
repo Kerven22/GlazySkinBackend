@@ -9,7 +9,12 @@ internal class AesSymmetricEncryptorDecryptor:ISymmetricEncryptor, ISymmetricDec
     private const int IvSize = 16;
     public async Task<string> Encrypt(string plainText, byte[] key, CancellationToken cancellationToken)
     {
+        if (key == null || (key.Length != 16 && key.Length != 24 && key.Length != 32))
+        {
+            throw new ArgumentException("Длина ключа AES должна быть 16, 24 или 32 байта (128, 192 или 256 бит).", nameof(key));
+        }
         var iv = RandomNumberGenerator.GetBytes(IvSize);
+        
         using var memoryStream = new MemoryStream();
         await memoryStream.WriteAsync(iv, cancellationToken);
         var encryptor = _aes.Value.CreateEncryptor(key, iv); 
@@ -19,7 +24,7 @@ internal class AesSymmetricEncryptorDecryptor:ISymmetricEncryptor, ISymmetricDec
                          encryptor,
                          CryptoStreamMode.Write))
         {
-            await stream.WriteAsync(Convert.FromBase64String(plainText), cancellationToken); 
+            await stream.WriteAsync(Encoding.UTF8.GetBytes(plainText), cancellationToken); 
         }
 
         return Convert.ToBase64String(memoryStream.ToArray());

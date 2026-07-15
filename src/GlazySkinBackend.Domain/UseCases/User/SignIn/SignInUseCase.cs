@@ -12,6 +12,7 @@ internal class SignInUseCase(
     IOptions<AuthenticationConfiguration> _options,
     ISignInStorage _signInStorage):IRequestHandler<SignInCommand, (IIdentity, string)>
 {
+    private readonly AuthenticationConfiguration _configuration = _options.Value; 
     public async Task<(IIdentity, string)> Handle(SignInCommand command, CancellationToken cancellationToken)
     {
         await _validator.ValidateAsync(command, cancellationToken);
@@ -26,8 +27,10 @@ internal class SignInUseCase(
         if (!passwordMatches)
             throw new Exception("Password isn't correct");   //TODO password isn't correct exception
 
-        var token = await _encryptor.Encrypt(recognizedUser.Id.ToString(), _options.Value.Key, cancellationToken);
+        var sessionId = await _signInStorage.CreateSession(recognizedUser.Id, DateTimeOffset.Now+TimeSpan.FromHours(1), cancellationToken);
 
-        return (new Authentication.User(recognizedUser.Id), token);
+        var token = await _encryptor.Encrypt(sessionId.ToString(), _configuration.Key, cancellationToken);
+
+        return (new Authentication.User(recognizedUser.Id, Guid.Empty), token);
     }
 }

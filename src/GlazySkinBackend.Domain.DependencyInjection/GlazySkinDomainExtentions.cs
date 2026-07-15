@@ -48,7 +48,7 @@ public static class GlazySkinDomainExtentions
         services.AddScoped<IIntentionResolver, OrderIntentionResolver>();
         services.AddScoped<IIntentionResolver, UserIntentionResolver>();
 
-        services.AddScoped<IAuthenticationService, AuthenticationService>(); 
+        services.AddScoped<IAuthenticationService, AuthenticationService>();
         
         return services; 
     }

@@ -1,6 +1,9 @@
+using System.Security.Cryptography.X509Certificates;
+using FluentValidation;
 using GlazySkin.Domain.UseCases.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace GlazySkinBackend.Middleware;
 
@@ -36,6 +39,10 @@ public class ErrorHandleMiddleware
                     problemDetails = problemDetailsFactory.CreateCategory(context, domainException);
                     _logger.LogError(e, "Domain exception accured");
                     break;
+                case ValidationException validationException:
+                    problemDetails = problemDetailsFactory.CreateCategory(context, validationException); 
+                    _logger.LogError(e, "Validation Exception");
+                    break; 
                 default:
                     problemDetails = problemDetailsFactory.CreateProblemDetails(context, StatusCodes.Status500InternalServerError,
                         "interanl server error");

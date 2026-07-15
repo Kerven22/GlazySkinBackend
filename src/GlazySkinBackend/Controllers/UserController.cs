@@ -41,6 +41,11 @@ public class UserController(IMapper _mapper, ISender _sender):ControllerBase
         return Ok(identity); //TODO should return api identity
     }
 
+    [HttpDelete]
+    public async Task<IActionResult> SignOut()
+    {
+        return NoContent();     
+    }
     [HttpGet("{userId:guid}")]  //This endpoint only for admin
     public async Task<IActionResult> GetUser(
         Guid userid,

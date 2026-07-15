@@ -147,7 +147,7 @@ namespace GlazySkinBackend.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Session");
+                    b.ToTable("Sessions");
                 });
 
             modelBuilder.Entity("GlazySkinBackend.Stroage.Entities.Models.User", b =>

@@ -1,5 +1,6 @@
 using System.Reflection;
 using GlazySkin.Domain;
+using GlazySkin.Domain.Authentication;
 using GlazySkin.Domain.UseCases.Cart;
 using GlazySkin.Domain.UseCases.Category.CreateCategory;
 using GlazySkin.Domain.UseCases.Category.DeleteCategory;
@@ -83,7 +84,8 @@ public static class GlazySkinStorageExtentions
         service.AddScoped<ISignOnStorage, SignOnStorage>();
         service.AddScoped<ISignInStorage, SignInStorage>();
         
-        service.AddScoped<IUnitOfWork>(sp => new UnitOfWork(sp)); 
+        service.AddScoped<IUnitOfWork>(sp => new UnitOfWork(sp));
+        service.AddScoped<IAuthenticationStorage, AuthenticationStorage>(); 
 
         return service;
     }

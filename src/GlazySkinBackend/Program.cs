@@ -1,4 +1,5 @@
 using System.Reflection;
+using GlazySkin.Domain.Authentication;
 using GlazySkinBackend.Authentication;
 using GlazySkinBackend.Domain.DependencyInjection;
 using GlazySkinBackend.Extentions;
@@ -27,6 +28,7 @@ builder.Services.AddAutoMapper(config => config.AddMaps(Assembly.GetAssembly(typ
 
 builder.Services.AddDomainServices();
 builder.Services.AddStorageServices(builder.Configuration.GetConnectionString("Default")!);
+builder.Services.Configure<AuthenticationConfiguration>(builder.Configuration.GetSection("Authentication").Bind); 
 builder.Services.AddApiMetrics(builder.Configuration);
 builder.Services.AddOriginExtentions();
 builder.Services.AddScoped<IAuthTokenStorage, AuthTokenStorage>(); 
