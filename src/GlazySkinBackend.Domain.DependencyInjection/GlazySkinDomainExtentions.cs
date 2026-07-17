@@ -4,6 +4,8 @@ using GlazySkin.Domain.Authorization;
 using GlazySkin.Domain.Monitoring;
 using GlazySkin.Domain.UseCases;
 using GlazySkin.Domain.UseCases.Category;
+using GlazySkin.Domain.UseCases.Category.GetCategories;
+using GlazySkin.Domain.UseCases.Category.GetCategory;
 using GlazySkin.Domain.UseCases.Category.Order;
 using GlazySkin.Domain.UseCases.Category.Product;
 using GlazySkin.Domain.UseCases.Category.UpdateCategoryPartially;
@@ -47,6 +49,8 @@ public static class GlazySkinDomainExtentions
         services.AddScoped<IIntentionResolver, ProductIntentionResolver>();
         services.AddScoped<IIntentionResolver, OrderIntentionResolver>();
         services.AddScoped<IIntentionResolver, UserIntentionResolver>();
+        
+        
 
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         

@@ -1,21 +1,32 @@
+using GlazySkin.Domain.UseCases.Cart.AddProductToCart;
+using GlazySkin.Domain.UseCases.Cart.GetProducts;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GlazySkinBackend.Controllers;
 
 [ApiController]
-[Route("cart")]
-public class CartController:ControllerBase
+[Route("cartProduct")]
+public class CartController(ISender _sender):ControllerBase
 {
-    [HttpGet]  // The User shold be authentication
-    public async Task<IActionResult> GetProductsFromCart()
+    [HttpGet("{cartId:guid}")]  // The User shold be authentication
+    public async Task<IActionResult> GetProductsFromCart(
+        Guid cartId,
+        CancellationToken cancellationToken)
     {
-        return Ok("products which user save to cart"); 
+        var products = await _sender.Send(new GetProductsCommand(cartId), cancellationToken); 
+        return Ok(products); 
     }
 
     [HttpPost] //The User should be authentication
-    public async Task<IActionResult> AddProduct()
+    public async Task<IActionResult> AddProduct(
+        [FromQuery] Guid categoryId,
+        [FromQuery] Guid productId,
+        [FromQuery] Guid cartId,
+        CancellationToken cancellationToken)
     {
-        return Ok("Added product to card"); 
+        var result = await _sender.Send(new AddProductToCartCommand(cartId, categoryId, productId), cancellationToken); 
+        return Ok(result); 
     }
 
     [HttpPatch] //The User should be authentication

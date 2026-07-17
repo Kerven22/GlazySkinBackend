@@ -35,7 +35,7 @@ internal class GetProductsUseCase:IRequestHandler<GetProductsQuery, IEnumerable<
 
         var categoryExists = await _getCategoryStorage.CategoryExists(query.categoryId, cancellationToken);
         if (!categoryExists)
-            throw new Exception("Category isn't exists");
+            throw new Exception("Category does not exists");
 
         return await _storage.GetProducts(query.categoryId, cancellationToken); 
     }

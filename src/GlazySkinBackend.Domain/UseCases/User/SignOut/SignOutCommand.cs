@@ -1,4 +1,3 @@
-using GlazySkin.Domain.Authentication;
 using MediatR;
 
 namespace GlazySkin.Domain.UseCases.User.SignOut;

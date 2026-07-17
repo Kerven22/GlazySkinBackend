@@ -16,4 +16,8 @@
       <ProjectReference Include="..\GlazySkinBackend.Domain\GlazySkinBackend.Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Storages\CartProductStorage\" />
+    </ItemGroup>
+
 </Project>

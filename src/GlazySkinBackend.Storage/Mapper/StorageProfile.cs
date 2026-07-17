@@ -9,6 +9,8 @@ internal class StorageProfile:Profile
 {
     public StorageProfile()
     {
+
+        CreateMap<CartProduct, CartProductDto>().ReverseMap(); 
         CreateMap<Category, CategoryDto>()
             .ForMember(d=>d.Id, s=>s.MapFrom(c=>c.CategoryId)) 
             .ForMember(d=>d.Name, s=>s.MapFrom(c=>c.Name)).ReverseMap();

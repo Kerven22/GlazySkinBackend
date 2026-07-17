@@ -4,6 +4,7 @@ using GlazySkin.Domain.UseCases.User.GetUser;
 using GlazySkin.Domain.UseCases.User.GetUsers;
 using GlazySkin.Domain.UseCases.User.SignIn;
 using GlazySkin.Domain.UseCases.User.SignOn;
+using GlazySkin.Domain.UseCases.User.SignOut;
 using GlazySkin.Domain.UseCases.User.UpdateUser;
 using GlazySkinBackend.Authentication;
 using GlazySkinBackend.Models.Requests.ForGet;
@@ -41,11 +42,14 @@ public class UserController(IMapper _mapper, ISender _sender):ControllerBase
         return Ok(identity); //TODO should return api identity
     }
 
-    [HttpDelete]
-    public async Task<IActionResult> SignOut()
+    [HttpPost("signOut")]
+    public async Task<IActionResult> SignOut(CancellationToken cancellationToken)
     {
-        return NoContent();     
+         await _sender.Send(new SignOutCommand(), cancellationToken); 
+        return Ok("SignOut");     
     }
+    
+    
     [HttpGet("{userId:guid}")]  //This endpoint only for admin
     public async Task<IActionResult> GetUser(
         Guid userid,

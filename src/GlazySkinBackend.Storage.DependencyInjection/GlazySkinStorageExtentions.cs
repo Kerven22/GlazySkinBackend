@@ -2,6 +2,7 @@ using System.Reflection;
 using GlazySkin.Domain;
 using GlazySkin.Domain.Authentication;
 using GlazySkin.Domain.UseCases.Cart;
+using GlazySkin.Domain.UseCases.Cart.AddProductToCart;
 using GlazySkin.Domain.UseCases.Category.CreateCategory;
 using GlazySkin.Domain.UseCases.Category.DeleteCategory;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
@@ -22,6 +23,7 @@ using GlazySkin.Domain.UseCases.User.GetUser;
 using GlazySkin.Domain.UseCases.User.GetUsers;
 using GlazySkin.Domain.UseCases.User.SignIn;
 using GlazySkin.Domain.UseCases.User.SignOn;
+using GlazySkin.Domain.UseCases.User.SignOut;
 using GlazySkin.Domain.UseCases.User.UpdateUser;
 using GlazySkinBackend.Storage.Storages;
 using GlazySkinBackend.Storage.Storages.CartStorage;
@@ -29,9 +31,11 @@ using GlazySkinBackend.Storage.Storages.CategoryStorage;
 using GlazySkinBackend.Storage.Storages.OrderStorage;
 using GlazySkinBackend.Storage.Storages.UserStorage;
 using GlazySkinBackend.Stroage.DbContexts;
+using GlazySkinBackend.Stroage.Storages.CartStorage;
 using GlazySkinBackend.Stroage.Storages.CategoryStorage;
 using GlazySkinBackend.Stroage.Storages.ProductStorage;
 using Microsoft.Extensions.DependencyInjection;
+using GetProductsStorage = GlazySkinBackend.Stroage.Storages.ProductStorage.GetProductsStorage;
 
 namespace GlazySkinBackend.Storage.DependencyInjection;
 
@@ -83,6 +87,10 @@ public static class GlazySkinStorageExtentions
 
         service.AddScoped<ISignOnStorage, SignOnStorage>();
         service.AddScoped<ISignInStorage, SignInStorage>();
+        service.AddScoped<ISignOutStorage, SignOutStorage>(); 
+        
+        service.AddScoped<IAddProductToCartStorage, AddProductToCartStorage>();
+        service.AddScoped<GlazySkin.Domain.UseCases.Cart.GetProducts.IGetProductsStorage, GetProductsStorageForCart>();
         
         service.AddScoped<IUnitOfWork>(sp => new UnitOfWork(sp));
         service.AddScoped<IAuthenticationStorage, AuthenticationStorage>(); 
