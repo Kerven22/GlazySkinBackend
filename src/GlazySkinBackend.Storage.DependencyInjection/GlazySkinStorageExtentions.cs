@@ -3,6 +3,9 @@ using GlazySkin.Domain;
 using GlazySkin.Domain.Authentication;
 using GlazySkin.Domain.UseCases.Cart;
 using GlazySkin.Domain.UseCases.Cart.AddProductToCart;
+using GlazySkin.Domain.UseCases.Cart.DeleteProductFromCart;
+using GlazySkin.Domain.UseCases.Cart.DeleteProductsFromCart;
+using GlazySkin.Domain.UseCases.Cart.GetProdcutFromCart;
 using GlazySkin.Domain.UseCases.Category.CreateCategory;
 using GlazySkin.Domain.UseCases.Category.DeleteCategory;
 using GlazySkin.Domain.UseCases.Category.GetCategory;
@@ -90,7 +93,10 @@ public static class GlazySkinStorageExtentions
         service.AddScoped<ISignOutStorage, SignOutStorage>(); 
         
         service.AddScoped<IAddProductToCartStorage, AddProductToCartStorage>();
-        service.AddScoped<GlazySkin.Domain.UseCases.Cart.GetProducts.IGetProductsStorage, GetProductsStorageForCart>();
+        service.AddScoped<GlazySkin.Domain.UseCases.Cart.GetProductsFromCart.IGetProductsFromCartStorage, GetProductsFromCartStorage>();
+        service.AddScoped<IGetProductFromCartStorage, GetProductFromCartStorage>();
+        service.AddScoped<IDeleteProductFromCartStorage, DeleteProductFromCartStorage>();
+        service.AddScoped<IDeleteProcutsFromCartStorage, DeleteProductsFromCartStorage>(); 
         
         service.AddScoped<IUnitOfWork>(sp => new UnitOfWork(sp));
         service.AddScoped<IAuthenticationStorage, AuthenticationStorage>(); 

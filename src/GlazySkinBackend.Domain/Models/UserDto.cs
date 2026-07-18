@@ -3,6 +3,8 @@ namespace GlazySkinBackend.Domain.Models;
 public class UserDto
 {
     public Guid UserId { get; set; }
+    
+    public Guid CartId { get; set; }
     public string Login { get; set; }
     public string FirstName { get; set; }
     public string SecondName { get; set; }

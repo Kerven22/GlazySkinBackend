@@ -15,7 +15,9 @@ internal class StorageProfile:Profile
             .ForMember(d=>d.Id, s=>s.MapFrom(c=>c.CategoryId)) 
             .ForMember(d=>d.Name, s=>s.MapFrom(c=>c.Name)).ReverseMap();
         
-        CreateMap<User, UserDto>().ReverseMap();
+        CreateMap<User, UserDto>()
+            .ForMember(d=>d.CartId, s=>s.MapFrom(u=>u.Cart.CartId))
+            .ReverseMap();
 
         CreateMap<Order, OrderDto>()
             .ForMember(d => d.CreatedAt, s => s.MapFrom(o => o.OrderCreatedAt))

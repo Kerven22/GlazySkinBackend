@@ -1,12 +1,14 @@
 using GlazySkin.Domain.UseCases.Cart.AddProductToCart;
-using GlazySkin.Domain.UseCases.Cart.GetProducts;
+using GlazySkin.Domain.UseCases.Cart.DeleteProductFromCart;
+using GlazySkin.Domain.UseCases.Cart.DeleteProductsFromCart;
+using GlazySkin.Domain.UseCases.Cart.GetProductsFromCart;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GlazySkinBackend.Controllers;
 
 [ApiController]
-[Route("cartProduct")]
+[Route("carts")]
 public class CartController(ISender _sender):ControllerBase
 {
     [HttpGet("{cartId:guid}")]  // The User shold be authentication
@@ -18,11 +20,11 @@ public class CartController(ISender _sender):ControllerBase
         return Ok(products); 
     }
 
-    [HttpPost] //The User should be authentication
+    [HttpPost("{cartId:guid}")] //The User should be authentication
     public async Task<IActionResult> AddProduct(
+        Guid cartId,
         [FromQuery] Guid categoryId,
-        [FromQuery] Guid productId,
-        [FromQuery] Guid cartId,
+        [FromQuery] Guid productId, 
         CancellationToken cancellationToken)
     {
         var result = await _sender.Send(new AddProductToCartCommand(cartId, categoryId, productId), cancellationToken); 
@@ -35,15 +37,22 @@ public class CartController(ISender _sender):ControllerBase
         return Ok("Count product have changed"); 
     }
 
-    [HttpDelete("{productId:guid}")]  //The User should be authentication
-    public async Task<IActionResult> DeleteProcuct()
+    [HttpDelete("{cartId:guid}/{productId:guid}")]  //The User should be authentication
+    public async Task<IActionResult> DeleteProcuct(
+        Guid cartId,
+        Guid productId,
+        CancellationToken cancallationToken)
     {
-        return Ok("Deletet product with Id:  from card");
+        await _sender.Send(new DeleteProductFromCartCommand(cartId, productId), cancallationToken); 
+        return NoContent();
     }
 
-    [HttpDelete]  //The User should be authentication
-    public async Task<IActionResult> DeleteProducts()
+    [HttpDelete("{cartId:guid}/allProducts")]  //The User should be authentication
+    public async Task<IActionResult> DeleteProducts(
+        Guid cartId,
+        CancellationToken cancellationToken)
     {
-        return Ok("Deleted all product from card"); 
+        await _sender.Send(new DeleteProductsFromCartCommand(cartId), cancellationToken);
+        return NoContent(); 
     }
 }

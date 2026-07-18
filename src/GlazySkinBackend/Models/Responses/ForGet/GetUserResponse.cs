@@ -3,6 +3,7 @@ namespace GlazySkinBackend.Models.Responses.ForGet;
 public class GetUserResponse
 {
     public Guid UserId { get; set; }
+    public Guid CartId { get; set; }
     public string FirstName { get; set; }
     public string SecondName { get; set; }
     public string Address { get; set; }
