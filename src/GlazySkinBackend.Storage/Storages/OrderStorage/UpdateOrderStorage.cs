@@ -18,20 +18,9 @@ internal class UpdateOrderStorage:IUpdateOrderStorage
         _dbContext = dbContext;
         _mapper = mapper; 
     }
-    public async Task<OrderDto> UpdateOrder(
-        Guid orderId, 
-        Guid userId, 
-        Guid categoryId, 
-        Guid productId, 
-        CancellationToken cancellationToken)
-    {
 
-        var order = await _dbContext.Orders
-            .FirstAsync(o => o.OrederId == orderId, cancellationToken);
-        order.UserId = userId;
-        order.CategoryId = categoryId;
-        order.ProductId = productId;
-        await _dbContext.SaveChangesAsync(cancellationToken);
-        return _mapper.Map<OrderDto>(order);
+    public Task<OrderDto> UpdateOrder(Guid orderId, Guid userId, Guid categoryId, Guid ProductId, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
     }
 }

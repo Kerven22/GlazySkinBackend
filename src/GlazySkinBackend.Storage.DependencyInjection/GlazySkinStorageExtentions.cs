@@ -62,13 +62,15 @@ public static class GlazySkinStorageExtentions
             .AddScoped<ICreateCategoryStorage, CreateCategoryStorage>()
             .AddScoped<ICreateCartStorage, CreateCartStorage>()
             .AddScoped<ICreateOrderStorage, CreateOrderStorage>()
+            .AddScoped<IUpdateCategoryStorage, UpdateCategoryStorage>()
             .AddScoped<ICreateProductStorage, CreateProductStorage>();
 
         service
-            .AddScoped<IUpdateCategoryStorage, UpdateCategoryStorage>()
             .AddScoped<IUpdateOrderStorage, UpdateOrderStorage>()
             .AddScoped<IUpdateProductStorage, UpdateProductStorage>()
-            .AddScoped<IUpdateUserStorage, UpdateUserStorage>();
+            .AddScoped<IUpdateUserStorage, UpdateUserStorage>()
+            .AddScoped<IGetOrdersStorage, GetOrdersStorage>();
+        
         
         service
             .AddScoped<IDeleteCategoryStorage, DeleteCategoryStorage>()

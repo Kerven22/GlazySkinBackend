@@ -26,18 +26,26 @@ internal class GetOrdersStorage:IGetOrdersStorage
             .ToArrayAsync(cancellationToken);
     }
 
-    public Task<IEnumerable<OrderDto>> GetOrderForUser(Guid userId, CancellationToken cancellationToken)
+    public async Task<IEnumerable<OrderDto>> GetOrderForUser(Guid userId, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        return await _dbContext.Orders
+            .Where(o => o.UserId == userId)
+            .ProjectTo<OrderDto>(_mapper.ConfigurationProvider).ToArrayAsync(cancellationToken); 
     }
 
-    public Task<IEnumerable<OrderDto>> GetOrdersInDay(DateTimeOffset dateTimeOffset, CancellationToken cancellationToken)
+    public async Task<IEnumerable<OrderDto>> GetOrdersInDay(DateTimeOffset dateTimeOffset, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        return await _dbContext.Orders
+            .Where(c=>c.CreatedAt==dateTimeOffset)
+            .ProjectTo<OrderDto>(_mapper.ConfigurationProvider)
+            .ToArrayAsync(cancellationToken); 
     }
 
-    public Task<IEnumerable<OrderDto>> GetOrdersInInterval(DateTimeOffset start, DateTimeOffset end, CancellationToken cancellationToken)
+    public async Task<IEnumerable<OrderDto>> GetOrdersInInterval(DateTimeOffset start, DateTimeOffset end, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        return await _dbContext.Orders
+            .Where(c => c.CreatedAt >= start && c.CreatedAt <= end)
+            .ProjectTo<OrderDto>(_mapper.ConfigurationProvider)
+            .ToArrayAsync(cancellationToken); 
     }
 }

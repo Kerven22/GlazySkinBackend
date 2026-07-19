@@ -60,9 +60,10 @@ namespace GlazySkinBackend.Migrations
 
                     b.HasKey("CartProductId");
 
-                    b.HasIndex("CartId");
-
                     b.HasIndex("ProductId");
+
+                    b.HasIndex("CartId", "ProductId")
+                        .IsUnique();
 
                     b.ToTable("CartProducts");
                 });
@@ -84,28 +85,57 @@ namespace GlazySkinBackend.Migrations
 
             modelBuilder.Entity("GlazySkinBackend.Stroage.Entities.Models.Order", b =>
                 {
-                    b.Property<Guid>("OrederId")
+                    b.Property<Guid>("OrderId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("CartId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("CategoryId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTimeOffset>("OrderCreatedAt")
+                    b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<Guid>("ProductId")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("OrederId");
+                    b.HasKey("OrderId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Orders");
+                });
+
+            modelBuilder.Entity("GlazySkinBackend.Stroage.Entities.Models.OrderItem", b =>
+                {
+                    b.Property<Guid>("OrderItemId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OrderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("OrderItemId");
+
+                    b.HasIndex("OrderId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("OrderItems");
                 });
 
             modelBuilder.Entity("GlazySkinBackend.Stroage.Entities.Models.Product", b =>
@@ -227,6 +257,36 @@ namespace GlazySkinBackend.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("GlazySkinBackend.Stroage.Entities.Models.Order", b =>
+                {
+                    b.HasOne("GlazySkinBackend.Stroage.Entities.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("GlazySkinBackend.Stroage.Entities.Models.OrderItem", b =>
+                {
+                    b.HasOne("GlazySkinBackend.Stroage.Entities.Models.Order", "Order")
+                        .WithMany("Items")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GlazySkinBackend.Stroage.Entities.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("GlazySkinBackend.Stroage.Entities.Models.Product", b =>
                 {
                     b.HasOne("GlazySkinBackend.Stroage.Entities.Models.Category", "Category")
@@ -257,6 +317,11 @@ namespace GlazySkinBackend.Migrations
             modelBuilder.Entity("GlazySkinBackend.Stroage.Entities.Models.Category", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("GlazySkinBackend.Stroage.Entities.Models.Order", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("GlazySkinBackend.Stroage.Entities.Models.User", b =>

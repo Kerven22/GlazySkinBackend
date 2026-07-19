@@ -7,8 +7,5 @@ public class CreateOrderCommandValidator:AbstractValidator<CreateOrderCommand>
 {
     public CreateOrderCommandValidator()
     {
-        RuleFor(c => c.CategoryId).NotEmpty().WithErrorCode(ValidationErrorCode.Empty);
-        RuleFor(c => c.ProductId).NotEmpty().WithErrorCode(ValidationErrorCode.Empty);
-        RuleFor(c => c.UserId).NotEmpty().WithErrorCode(ValidationErrorCode.Empty);
     }
 }

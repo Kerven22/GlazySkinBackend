@@ -5,16 +5,16 @@ namespace GlazySkinBackend.Stroage.Entities.Models;
 public class Order
 {
     [Key]
-    public Guid OrederId { get; set; }
+    public Guid OrderId { get; set; } 
     
     public Guid UserId { get; set; }
     
-    public Guid CategoryId { get; set; }
+    public User User { get; set; } 
     
-    public Guid ProductId { get; set; }
+    public DateTimeOffset CreatedAt { get; set; } 
     
-    public Guid CartId { get; set; }
+    public decimal TotalPrice { get; set; }
+    public string Status { get; set; }
     
-    
-    public DateTimeOffset OrderCreatedAt { get; set; }
+    public ICollection<OrderItem> Items { get; set; } = new List<OrderItem>();
 }

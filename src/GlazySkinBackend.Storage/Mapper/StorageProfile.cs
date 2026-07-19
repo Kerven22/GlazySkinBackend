@@ -20,9 +20,11 @@ internal class StorageProfile:Profile
             .ReverseMap();
 
         CreateMap<Order, OrderDto>()
-            .ForMember(d => d.CreatedAt, s => s.MapFrom(o => o.OrderCreatedAt))
-            .ForMember(d => d.OrderId, s => s.MapFrom(o => o.OrederId));
+            .ForMember(d => d.OrderCreatedAt, s => s.MapFrom(o => o.CreatedAt))
+            .ForMember(d => d.OrderId, s => s.MapFrom(o => o.OrderId));
 
+        CreateMap<OrderItem, OrderItemDto>(); 
+        
         CreateMap<Product, ProductDto>()
             .ForMember(d => d.Id, s => s.MapFrom(p => p.ProductId))
             .ForMember(d => d.CategoryId ,s => s.MapFrom(p => p.CategoryId));

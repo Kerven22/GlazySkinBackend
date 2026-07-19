@@ -1,5 +1,6 @@
 using AutoMapper;
 using GlazySkin.Domain.Models;
+using GlazySkin.Domain.UseCases.Order.CreateOrder;
 using GlazySkin.Domain.UseCases.User.SignOn;
 using GlazySkinBackend.Domain.Models;
 using GlazySkinBackend.Models.Requests.ForGet;
@@ -27,6 +28,10 @@ public class ApiProfile:Profile
             .ForMember(d => d.Price, s => s.MapFrom(p => p.Price))
             .ReverseMap();
 
+        CreateMap<CreateOrderItemCommand, CreateOrderRequest>().ReverseMap(); 
+
         CreateMap<UserDto, GetUserResponse>().ReverseMap();
+
+        CreateMap<OrderItemDto, CreateOrderRequest>(); 
     }
 }

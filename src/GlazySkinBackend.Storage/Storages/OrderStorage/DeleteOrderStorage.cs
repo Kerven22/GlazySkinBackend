@@ -14,7 +14,7 @@ internal class DeleteOrderStorage:IDeleteOrderStorage
     }
     public async Task DeleteOrder(Guid orderId)
     {
-        var order = _dbContext.Orders.First(o=>o.OrederId==orderId);
+        var order = _dbContext.Orders.First(o=>o.OrderId==orderId);
         _dbContext.Orders.Remove(order);
         await _dbContext.SaveChangesAsync();
     }

@@ -28,9 +28,7 @@ public static class GlazySkinDomainExtentions
             .AddOpenBehavior(typeof(ValidationPiplineBehavior<,>))
             .RegisterServicesFromAssemblyContaining<CategoryDto>());
 
-        services
-            .AddScoped<IGetOrdersUseCase, GetOrdersUseCase>()
-            .AddScoped<IUpdateCategoryPartiallyUseCase, UpdateCategoryPatiallyUseCase>();
+        services.AddScoped<IUpdateCategoryPartiallyUseCase, UpdateCategoryPatiallyUseCase>();
 
         services
             .AddScoped<IIntentionManager, IntentionManager>()

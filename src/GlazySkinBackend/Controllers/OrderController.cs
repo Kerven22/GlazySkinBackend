@@ -1,4 +1,7 @@
 using AutoMapper;
+using GlazySkin.Domain.UseCases.Category.Order.GetOrdersByDate;
+using GlazySkin.Domain.UseCases.Category.Order.GetOrdersByPeriod;
+using GlazySkin.Domain.UseCases.Category.Order.GetOrdersByUser;
 using GlazySkinBackend.Domain.Models;
 using GlazySkin.Domain.UseCases.Order;
 using GlazySkin.Domain.UseCases.Order.CreateOrder;
@@ -23,34 +26,54 @@ public class OrderController(IMapper _mapper, ISender _send):ControllerBase
     public async Task<IActionResult> GetOrders(
         CancellationToken cancellationToken)
     {
-        var orders = await _send.Send(cancellationToken);
+        var orders = await _send.Send(new GetOrdersCommand(),cancellationToken);
         return Ok(_mapper.Map<IEnumerable<GetOrderResponse>>(orders));
     }
 
     [HttpGet("{userId:guid}")]
-    public async Task<IActionResult> GetOrdersForUser()
+    public async Task<IActionResult> GetOrdersForUser(
+        Guid userId,
+        CancellationToken cancellationToken)
     {
-        return Ok("Orders for user"); 
+        var orders = await _send.Send(new GetOrdersByUserQuery(userId), cancellationToken); 
+        return Ok(orders); 
+    }
+
+    [HttpGet("ByDate")]
+    public async Task<IActionResult> GetOrdersByDate(DateTime dateTime, CancellationToken cancellationToken)
+    {
+        var orders = await _send.Send(new GetOrdersByDateQuery(dateTime), cancellationToken);
+        return Ok(orders); 
+    }
+
+    [HttpGet("ByPeriod")]
+    public async Task<IActionResult> GetOrdersByPeriod(DateTime start, DateTime end,
+        CancellationToken cancellationToken)
+    {
+        var orders = await _send.Send(new GetOrdersByPeriodQuery(start, end), cancellationToken);
+        return Ok(orders); 
     }
 
 
-    [HttpGet("{orderId:guid}")]
+    [HttpGet("{userId:guid}/{orderId}")]
     public async Task<IActionResult> GetOrderForUser(
         Guid orderId,
+        Guid userId,
         CancellationToken cancellationToken)
     {
-        var command = new GetOrderQuery(orderId);
+        var command = new GetOrderQuery(userId, orderId);
         var order = await _send.Send(command, cancellationToken); 
         return Ok(_mapper.Map<OrderDto>(order)); 
     }
 
     [HttpPost("{userId:guid}")] //create order only authentication users
     public async Task<IActionResult> CreateOrder(
-        [FromBody] CreateOrderRequest createOrderRequest,
+        Guid userId,
+        [FromBody] List<CreateOrderRequest> createOrderRequest,
         CancellationToken cancellationToken)
     {
-        var command = new CreateOrderCommand(createOrderRequest.UserId, createOrderRequest.CategoryId,
-            createOrderRequest.ProductId, createOrderRequest.CartId);
+        var createOrderItemDtos = _mapper.Map<List<CreateOrderItemCommand>>(createOrderRequest); 
+        var command = new CreateOrderCommand(userId,createOrderItemDtos);
         var productDto = await _send.Send(command, cancellationToken);  
         return Ok(_mapper.Map<GetOrderResponse>(productDto)); 
     }

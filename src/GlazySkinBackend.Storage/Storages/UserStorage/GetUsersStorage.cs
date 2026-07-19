@@ -22,6 +22,10 @@ internal class GetUsersStorage:IGetUsersStorage
     public async Task<IEnumerable<UserDto>> GetUsers(int skip, int take, CancellationToken cancellationToken)
     {
         return await _dbContext.Users
+            .AsNoTracking()
+            .OrderBy(u=>u.UserId)
+            .Skip(skip)
+            .Take(take)
             .ProjectTo<UserDto>(_mapper.ConfigurationProvider)
             .ToArrayAsync(cancellationToken);
     }

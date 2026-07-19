@@ -4,7 +4,7 @@ using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Order;
 
-public record GetOrderQuery(Guid OderId):IRequest<OrderDto>, IMonitoredRequest
+public record GetOrderQuery(Guid userId, Guid OderId):IRequest<OrderDto>, IMonitoredRequest
 {
     public void MonitorSuccess(DomainMetrics metrics)
     {

@@ -4,7 +4,7 @@ using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Order.CreateOrder;
 
-public record CreateOrderCommand(Guid UserId, Guid CategoryId, Guid ProductId, Guid CartId) : IRequest<OrderDto>, IMonitoredRequest
+public record CreateOrderCommand(Guid UserId, List<CreateOrderItemCommand> Items) : IRequest<OrderDto>, IMonitoredRequest
 {
     public void MonitorSuccess(DomainMetrics metrics)
     {
@@ -15,4 +15,10 @@ public record CreateOrderCommand(Guid UserId, Guid CategoryId, Guid ProductId, G
     {
         metrics.IncrementCounter(this.GetType().Name, 1, DomainMetrics.ResutlTags(false));
     }
+}
+
+public class CreateOrderItemCommand
+{
+    public Guid ProductId { get; set; }
+    public int Quantity { get; set; }
 }
