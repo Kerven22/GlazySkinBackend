@@ -26,7 +26,7 @@ public class OrderController(IMapper _mapper, ISender _send):ControllerBase
     public async Task<IActionResult> GetOrders(
         CancellationToken cancellationToken)
     {
-        var orders = await _send.Send(new GetOrdersCommand(),cancellationToken);
+        var orders = await _send.Send(new GetOrdersQuery(),cancellationToken);
         return Ok(_mapper.Map<IEnumerable<GetOrderResponse>>(orders));
     }
 

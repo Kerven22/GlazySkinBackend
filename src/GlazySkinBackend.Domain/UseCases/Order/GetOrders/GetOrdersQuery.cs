@@ -3,4 +3,4 @@ using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Order.GetOrders;
 
-public record GetOrdersCommand():IRequest<IEnumerable<OrderDto>>;
+public record GetOrdersQuery():IRequest<IEnumerable<OrderDto>>;

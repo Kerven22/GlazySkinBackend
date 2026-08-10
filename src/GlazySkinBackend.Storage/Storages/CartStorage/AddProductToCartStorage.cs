@@ -1,5 +1,3 @@
-using AutoMapper;
-using GlazySkin.Domain.Models;
 using GlazySkin.Domain.UseCases.Cart.AddProductToCart;
 using GlazySkinBackend.Storage.Storages;
 using GlazySkinBackend.Stroage.DbContexts;
