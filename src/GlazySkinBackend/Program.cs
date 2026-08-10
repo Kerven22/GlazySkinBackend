@@ -27,7 +27,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddAutoMapper(config => config.AddMaps(Assembly.GetAssembly(typeof(Program)))); 
 
 builder.Services.AddDomainServices();
-builder.Services.AddStorageServices(builder.Configuration.GetConnectionString("Default")!);
+builder.Services.AddStorageServices(builder.Configuration.GetConnectionString("sql")!);
 builder.Services.Configure<AuthenticationConfiguration>(builder.Configuration.GetSection("Authentication").Bind); 
 builder.Services.AddApiMetrics(builder.Configuration);
 builder.Services.AddOriginExtentions();

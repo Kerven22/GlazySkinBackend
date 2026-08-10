@@ -101,7 +101,7 @@ public static class GlazySkinStorageExtentions
         service.AddScoped<IDeleteProcutsFromCartStorage, DeleteProductsFromCartStorage>(); 
         
         service.AddScoped<IUnitOfWork>(sp => new UnitOfWork(sp));
-        service.AddScoped<IAuthenticationStorage, AuthenticationStorage>(); 
+        service.AddScoped<IAuthenticationStorage, AuthenticationStorage>();
 
         return service;
     }

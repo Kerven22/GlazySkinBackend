@@ -26,9 +26,21 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="CartTests\" />
-      <Folder Include="OrderTests\" />
-      <Folder Include="UserTests\" />
+      <Folder Include="OrderTests\DeleteOrderTests\" />
+      <Folder Include="OrderTests\GetOrderByDateTests\" />
+      <Folder Include="OrderTests\GetOrderByPeriodTests\" />
+      <Folder Include="OrderTests\GetOrdersByIdTests\" />
+      <Folder Include="OrderTests\GetOrdersTests\" />
+      <Folder Include="OrderTests\GetOrderTests\" />
+      <Folder Include="OrderTests\UpdateOrderTests\" />
+      <Folder Include="ProductTests\DeleteProductTests\" />
+      <Folder Include="ProductTests\GetProductsTests\" />
+      <Folder Include="UserTests\DeleteUserTests\" />
+      <Folder Include="UserTests\GetUserTests\" />
+      <Folder Include="UserTests\SignInTests\" />
+      <Folder Include="UserTests\SignOnTests\" />
+      <Folder Include="UserTests\SignOutTests\" />
+      <Folder Include="UserTests\UpdateUserTests\" />
     </ItemGroup>
 
 </Project>

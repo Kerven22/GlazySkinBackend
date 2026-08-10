@@ -1,5 +1,6 @@
 using FluentValidation;
 using GlazySkin.Domain.UseCases.Cart.GetProdcutFromCart;
+using GlazySkin.Domain.UseCases.Exceptions;
 using GlazySkin.Domain.UseCases.Product.GetProduct;
 using MediatR;
 
@@ -16,9 +17,9 @@ public class AddProductToCartUseCase(
         await _validator.ValidateAndThrowAsync(request, cancellationToken);
 
         var product = await _getProductUseCase.Send(new GetProductQuery(request.categoryId, request.productId), cancellationToken);
-        
+
         if (product == null)
-            throw new Exception("Product is not in databse");
+            throw new ProductNotFoundException(request.productId); 
 
         var productDto = await _getProductFromCartStorage.GetCartProduct(request.cartId, request.productId, cancellationToken); 
         
