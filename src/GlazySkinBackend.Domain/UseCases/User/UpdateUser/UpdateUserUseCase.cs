@@ -26,7 +26,7 @@ internal class UpdateUserUseCase:IRequestHandler<UpdateUserCommand, UserDto>
        // Check userExist
 
        return await _storage.UpdateUser(command.UserId, command.FirstName, command.SecondName, command.Email,
-           command.PhoneNumer, command.Adderss, command.Age, cancellationToken);
+           command.PhoneNumber,  command.Age, cancellationToken);
 
 
     }

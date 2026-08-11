@@ -3,9 +3,9 @@ using GlazySkin.Domain.UseCases.Exceptions;
 
 namespace GlazySkin.Domain.UseCases.Category.GetCategory;
 
-internal class GetCategoryCommandValidator:AbstractValidator<GetCategoryCommand>
+internal class GetCategoryQueryValidator:AbstractValidator<GetCategoryQuery>
 {
-    public GetCategoryCommandValidator()
+    public GetCategoryQueryValidator()
     {
         RuleFor(c => c.CategoryId).NotEmpty().WithErrorCode(ValidationErrorCode.Empty);
     }

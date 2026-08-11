@@ -4,5 +4,6 @@ public interface IPasswordManager
 {
     bool ComparePasswords(string password, byte[] salt, byte[] passwordHash);
 
-    (byte[] Salt, byte[] Hash) GeneratePasswordParts(string password); 
+    (byte[] Salt, byte[] Hash) 
+        GeneratePasswordParts(string password); 
 }

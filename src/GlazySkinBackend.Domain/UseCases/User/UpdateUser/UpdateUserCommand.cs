@@ -4,7 +4,7 @@ using MediatR;
 
 namespace GlazySkin.Domain.UseCases.User.UpdateUser;
 
-public record UpdateUserCommand(Guid UserId, string FirstName, string SecondName, string Email,string Adderss, string PhoneNumer, int Age):IRequest<UserDto>, IMonitoredRequest
+public record UpdateUserCommand(Guid UserId, string FirstName, string SecondName, string Email, string PhoneNumber, int Age):IRequest<UserDto>, IMonitoredRequest
 {
     public void MonitorSuccess(DomainMetrics metrics)
     {

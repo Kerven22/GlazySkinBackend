@@ -4,7 +4,7 @@ using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Category.GetCategory;
 
-public record GetCategoryCommand(Guid CategoryId):IRequest<CategoryDto>, IMonitoredRequest
+public record GetCategoryQuery(Guid CategoryId):IRequest<CategoryDto>, IMonitoredRequest
 {
     public void MonitorSuccess(DomainMetrics metrics)
     {

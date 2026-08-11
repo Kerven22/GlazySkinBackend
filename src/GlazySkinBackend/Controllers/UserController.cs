@@ -77,7 +77,7 @@ public class UserController(IMapper _mapper, ISender _sender):ControllerBase
         CancellationToken cancellationToken)
     {
         var command = new UpdateUserCommand(userId, updateUserRequest.FirstName, updateUserRequest.SecondName,
-            updateUserRequest.Email, updateUserRequest.Address, updateUserRequest.PhoneNumber, updateUserRequest.Age);
+            updateUserRequest.Email,  updateUserRequest.PhoneNumber, updateUserRequest.Age);
         var userDto = await _sender.Send(command, cancellationToken); 
         return Ok(_mapper.Map<GetUserResponse>(userDto)); 
     }

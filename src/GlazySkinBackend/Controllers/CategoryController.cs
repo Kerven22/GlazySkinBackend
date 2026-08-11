@@ -32,7 +32,7 @@ namespace GlazySkinBackend.Controllers
         public async Task<IActionResult> GetSingleCategory(
             Guid Id, CancellationToken cancellationToken)
         {
-            var command = new GetCategoryCommand(Id); 
+            var command = new GetCategoryQuery(Id); 
             var category = await _sender.Send(command, cancellationToken);
             return Ok(category); 
         }

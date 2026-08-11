@@ -7,13 +7,13 @@ using MediatR;
 
 namespace GlazySkin.Domain.UseCases.Category.GetCategory;
 
-internal class GetCategoryUseCase:IRequestHandler<GetCategoryCommand, CategoryDto>
+internal class GetCategoryUseCase:IRequestHandler<GetCategoryQuery, CategoryDto>
 {
-    private readonly IValidator<GetCategoryCommand> _validator;
+    private readonly IValidator<GetCategoryQuery> _validator;
     private readonly IIntentionManager _intentionManager;
     private readonly IGetCategoryStorage _getCategoryStorage; 
     public GetCategoryUseCase(
-        IValidator<GetCategoryCommand> validator,
+        IValidator<GetCategoryQuery> validator,
         IIntentionManager intentionManager,
         IGetCategoryStorage getCategoryStorage)
     {
@@ -23,17 +23,17 @@ internal class GetCategoryUseCase:IRequestHandler<GetCategoryCommand, CategoryDt
     }
     
 
-    public async Task<CategoryDto> Handle(GetCategoryCommand command, CancellationToken cancellationToken)
+    public async Task<CategoryDto> Handle(GetCategoryQuery query, CancellationToken cancellationToken)
     {
-            await _validator.ValidateAndThrowAsync(command, cancellationToken);
+            await _validator.ValidateAndThrowAsync(query, cancellationToken);
 
             _intentionManager.ThrowIfForbidden(CategoryIntention.Get);
             
-            var categoryDto = await _getCategoryStorage.CategoryExists(command.CategoryId, cancellationToken);
+            var categoryDto = await _getCategoryStorage.CategoryExists(query.CategoryId, cancellationToken);
         
             if (!categoryDto)
-                throw new CategoryNotFoundException(command.CategoryId); 
+                throw new CategoryNotFoundException(query.CategoryId); 
             
-            return await _getCategoryStorage.GetCategory(command.CategoryId, cancellationToken);
+            return await _getCategoryStorage.GetCategory(query.CategoryId, cancellationToken);
     }
 }

@@ -21,10 +21,10 @@ public class GetCategoryUseCaseShould
     {
         var storage = new Mock<IGetCategoryStorage>();
         var intentionManager = new Mock<IIntentionManager>();
-        var validator = new Mock<IValidator<GetCategoryCommand>>();
+        var validator = new Mock<IValidator<GetCategoryQuery>>();
 
         var validationSetup = validator
-            .Setup(v => v.ValidateAsync(It.IsAny<GetCategoryCommand>(), It.IsAny<CancellationToken>()))
+            .Setup(v => v.ValidateAsync(It.IsAny<GetCategoryQuery>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ValidationResult()); 
         intentionManagerSetup = intentionManager.Setup(m => m.IsAllowed(It.IsAny<CategoryIntention>())); 
         
@@ -35,7 +35,7 @@ public class GetCategoryUseCaseShould
     [Fact]
     public async Task ThrowIntentionManagerException_WhenActionIsNotAllowed()
     {
-        var command = new GetCategoryCommand(Guid.Parse("b02b3b93-c35a-4e23-a890-e25ed54e187f"));
+        var command = new GetCategoryQuery(Guid.Parse("b02b3b93-c35a-4e23-a890-e25ed54e187f"));
         
         intentionManagerSetup.Returns(false);
         
@@ -46,7 +46,7 @@ public class GetCategoryUseCaseShould
     [Fact]
     public async Task ThrowNotFoundCategoryException_WhenNoMatchingCategory()
     {
-        var command = new GetCategoryCommand(Guid.Parse("b02b3b93-c35a-4e23-a890-e25ed54e187f"));
+        var command = new GetCategoryQuery(Guid.Parse("b02b3b93-c35a-4e23-a890-e25ed54e187f"));
         
         intentionManagerSetup.Returns(true);
         

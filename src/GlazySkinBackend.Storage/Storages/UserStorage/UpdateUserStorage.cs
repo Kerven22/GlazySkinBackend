@@ -13,8 +13,7 @@ internal class UpdateUserStorage(
     IMapper _mapper):IUpdateUserStorage
 {
    
-    public async Task<UserDto> UpdateUser(Guid userId, string firstName, string secondName, string email, string phoneNumber, string adderss,
-        int age, CancellationToken cancellationToken)
+    public async Task<UserDto> UpdateUser(Guid userId, string firstName, string secondName, string email, string phoneNumber, int age, CancellationToken cancellationToken)
     {
         var userDto = new UserDto()
         {
@@ -22,7 +21,6 @@ internal class UpdateUserStorage(
             SecondName = secondName, 
             Email = email, 
             PhoneNumber = phoneNumber,
-            Address = adderss,
             Age = age
         };
         
