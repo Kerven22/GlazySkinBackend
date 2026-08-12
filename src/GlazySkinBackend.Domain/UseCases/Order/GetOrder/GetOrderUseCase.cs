@@ -25,7 +25,7 @@ internal class GetOrderUseCase:IRequestHandler<GetOrderQuery, OrderDto>
     public async Task<OrderDto> Handle(GetOrderQuery query, CancellationToken cancellationToken)
     {
         await _validator.ValidateAndThrowAsync(query, cancellationToken);
-        _intentionManager.ThrowIfForbidden(OrederIntention.Get);
+        _intentionManager.ThrowIfForbidden(OrderIntention.Get);
         return await _storage.GetOrder(query.OderId, cancellationToken);
     }
 }

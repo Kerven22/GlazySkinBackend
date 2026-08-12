@@ -29,7 +29,7 @@ public class CreateOrderUseCaseShould
 
         _validatorSetup = _validator.Setup(s => 
             s.ValidateAsync(It.IsAny<CreateOrderCommand>(), It.IsAny<CancellationToken>()));
-        _intentionManagerSetup = _intentionManager.Setup(s => s.IsAllowed(It.IsAny<OrederIntention>()));
+        _intentionManagerSetup = _intentionManager.Setup(s => s.IsAllowed(It.IsAny<OrderIntention>()));
     }
 
     [Fact]

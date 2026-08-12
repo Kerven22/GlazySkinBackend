@@ -17,23 +17,25 @@ public class UpdateCategoryUseCaseShould
     private readonly UpdateCategoryUseCase sut;
     private readonly Mock<IIntentionManager> intentionManager;
     private readonly ISetup<IIntentionManager, bool> intentionManagerSetup;
-    private readonly Mock<IGetCategoryStorage> getCategoryStorage;
+    private readonly Mock<ICheckingCategoryExists> _checkingCategoryExists;
+    private readonly ISetup<ICheckingCategoryExists, Task<bool>> _checkingCategoryExistsSetup;
 
     public UpdateCategoryUseCaseShould()
     {
         var validator = new Mock<IValidator<UpdateCategoryCommand>>();
+        intentionManager = new Mock<IIntentionManager>();
+        _checkingCategoryExists = new Mock<ICheckingCategoryExists>(); 
+        var storage = new Mock<IUpdateCategoryStorage>(); 
+        
+        sut = new UpdateCategoryUseCase(validator.Object, intentionManager.Object, _checkingCategoryExists.Object , storage.Object); 
+        
         var validatorSetup = validator.Setup(v =>
                 v.ValidateAsync(It.IsAny<UpdateCategoryCommand>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ValidationResult());
         
-        intentionManager = new Mock<IIntentionManager>();
         intentionManagerSetup = intentionManager.Setup(i => i.IsAllowed(It.IsAny<CategoryIntention>()));
-        
-        getCategoryStorage = new Mock<IGetCategoryStorage>();
-        
-        var storage = new Mock<IUpdateCategoryStorage>(); 
-        
-        sut = new UpdateCategoryUseCase(validator.Object, intentionManager.Object, getCategoryStorage.Object, storage.Object); 
+
+        _checkingCategoryExistsSetup = _checkingCategoryExists.Setup(c => c.WithId(It.IsAny<Guid>(), It.IsAny<CancellationToken>())); 
     }
 
     [Fact]
@@ -60,6 +62,6 @@ public class UpdateCategoryUseCaseShould
         intentionManagerSetup.Returns(true);
         await sut.Invoking(u => u.Handle(command, CancellationToken.None)).Should()
             .ThrowAsync<CategoryNotFoundException>();
-        getCategoryStorage.Verify(g=>g.CategoryExists(categoryId,It.IsAny<CancellationToken>()));
+        _checkingCategoryExists.Verify(v=>v.WithId(categoryId, It.IsAny<CancellationToken>()));
     }
 }

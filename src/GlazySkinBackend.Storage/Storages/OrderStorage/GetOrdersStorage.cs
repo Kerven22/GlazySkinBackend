@@ -33,7 +33,7 @@ internal class GetOrdersStorage:IGetOrdersStorage
             .ProjectTo<OrderDto>(_mapper.ConfigurationProvider).ToArrayAsync(cancellationToken); 
     }
 
-    public async Task<IEnumerable<OrderDto>> GetOrdersInDay(DateTimeOffset dateTimeOffset, CancellationToken cancellationToken)
+    public async Task<IEnumerable<OrderDto>> GetOrdersByDate(DateTimeOffset dateTimeOffset, CancellationToken cancellationToken)
     {
         return await _dbContext.Orders
             .Where(c=>c.CreatedAt==dateTimeOffset)

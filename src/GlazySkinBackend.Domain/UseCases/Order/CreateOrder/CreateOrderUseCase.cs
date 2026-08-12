@@ -16,7 +16,7 @@ internal class CreateOrderUseCase(
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
         
-        _intentionManager.ThrowIfForbidden(OrederIntention.Create);
+        _intentionManager.ThrowIfForbidden(OrderIntention.Create);
         
         return await _storage.CreateOrder(command.UserId, command.Items, cancellationToken); 
     }

@@ -26,7 +26,7 @@ public class UpdateOrderUseCase:IRequestHandler<UpdateOrderCommand, OrderDto>
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
         
-        _intentionManager.ThrowIfForbidden(OrederIntention.Update);
+        _intentionManager.ThrowIfForbidden(OrderIntention.Update);
         
         return await _storage.UpdateOrder(command.OrderId, command.UserId, command.CategoryId, command.ProductId,
             cancellationToken);

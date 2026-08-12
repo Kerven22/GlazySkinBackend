@@ -1,6 +1,6 @@
 namespace GlazySkin.Domain.UseCases.Category.Order;
 
-public enum OrederIntention
+public enum OrderIntention
 {
     Get, 
     Create,

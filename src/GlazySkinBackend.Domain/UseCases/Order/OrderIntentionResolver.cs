@@ -3,16 +3,16 @@ using GlazySkin.Domain.Authorization;
 
 namespace GlazySkin.Domain.UseCases.Category.Order;
 
-public class OrderIntentionResolver:IIntentionResolver<OrederIntention>
+public class OrderIntentionResolver:IIntentionResolver<OrderIntention>
 {
-    public bool IsAllowed(OrederIntention intention, IIdentity identity)
+    public bool IsAllowed(OrderIntention intention, IIdentity identity)
     {
         return intention switch
         {
-            OrederIntention.Get => identity.IsAuthenticate(),
-            OrederIntention.Create => identity.IsAuthenticate(),
-            OrederIntention.Update => identity.IsAuthenticate(),
-            OrederIntention.Delete => identity.IsAuthenticate(),
+            OrderIntention.Get => identity.IsAuthenticate(),
+            OrderIntention.Create => identity.IsAuthenticate(),
+            OrderIntention.Update => identity.IsAuthenticate(),
+            OrderIntention.Delete => identity.IsAuthenticate(),
         };
     }
 

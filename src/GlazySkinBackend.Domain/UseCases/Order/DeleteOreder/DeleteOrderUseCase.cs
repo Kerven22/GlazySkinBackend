@@ -24,7 +24,7 @@ internal class DeleteOrderUseCase:IRequestHandler<DeleteOrderCommand, bool>
     {
         await _validator.ValidateAndThrowAsync(command, cancellationToken);
         
-        _intentionManager.ThrowIfForbidden(OrederIntention.Delete);
+        _intentionManager.ThrowIfForbidden(OrderIntention.Delete);
         
         //TODO check order exist
         
